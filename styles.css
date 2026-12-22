@@ -23,3 +23,44 @@
 .hero-actions{flex-wrap:wrap}.hero-actions .button,.hero-actions .text-link{flex-shrink:0;white-space:nowrap}
 @media(max-width:760px){h1>span{margin-left:0}}
 .name-period{font-size:18px;line-height:1;letter-spacing:0;vertical-align:baseline;color:var(--muted)}
+
+/* Project directory */
+.project-list { display:grid; gap:16px; margin-top:40px }
+.project-entry {
+  display:grid; grid-template-columns:152px 1fr auto; align-items:center; gap:clamp(22px,3vw,48px);
+  padding:12px clamp(24px,3.2vw,56px) 12px 20px;
+  background:linear-gradient(105deg,#0e1c26,#0b131b 60%); border:1px solid var(--line);
+  border-radius:12px; transition:border-color .2s,background-color .2s;
+}
+.project-entry:is(:hover,:focus-visible) { border-color:var(--mint); color:var(--ink) }
+.project-entry img { width:100%; height:auto }
+.project-entry h3 { font-size:clamp(22px,2vw,30px); font-weight:500; letter-spacing:-.035em; line-height:1.25 }
+.project-entry p { color:var(--muted); font-size:15px; margin-top:7px; max-width:58ch }
+.project-entry > span { display:flex; gap:12px; align-items:center; color:var(--mint); font-size:14px }
+.project-entry > span span { font-size:20px; line-height:1 }
+@media (max-width:760px) {
+  .site-header nav { width:100%; justify-content:space-between; gap:8px }
+  .project-list { margin-top:28px; gap:12px }
+  .project-entry { grid-template-columns:1fr 100px; gap:12px; padding:22px 20px }
+  .project-entry img { grid-area:1/2/3; align-self:center }
+  .project-entry p { font-size:14px }
+}
+@media (max-width:480px) {
+  .nav-contact { padding:0; border:none; color:var(--mint) }
+  .site-header nav { font-size:clamp(10px,2.95vw,12px); gap:5px }
+  .project-entry { grid-template-columns:1fr 76px; gap:14px 8px; padding:20px 17px }
+  .project-entry img { grid-area:1/2; align-self:start }
+}
+@media (min-width:761px) and (max-width:910px) {
+  .site-header { gap:20px }
+  .site-header nav { gap:20px; font-size:13px }
+}
+@media (max-width:380px) {
+  .project-entry { grid-template-columns:1fr 64px; padding-inline:14px }
+  .project-entry h3 { font-size:19px }
+  .site-header nav { justify-content:flex-start; gap:9px 13px; font-size:12px }
+}
+@media print {
+  .project-entry { background:none; color:#111; border-color:#ddd }
+  .project-entry p, .project-entry > span { color:#333 }
+}
