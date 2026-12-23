@@ -552,24 +552,24 @@ demoData.papers = [
     updated_at: '2026-12-20',
     brief: [
       localise(
-        'If we combine all edges that appeared during a time window, is there a path between two given vertices?',
+        'How can we efficiently test connectivity over arbitrary time windows as new edges arrive?',
         '把一段时间里出现过的边放在一起，两个指定顶点之间有没有一条路径？',
       ),
       localise(
-        'A temporal graph receiving a stream of edges, a time window [s, e] and two vertices u and v.',
+        'An undirected temporal graph G, a pair of vertices u and v, and a time window [s, e].',
         '持续接收新边的时态图、时间窗口 [s, e]，以及两个顶点 u 和 v。',
       ),
       localise(
-        'Yes or no. Each edge on the path must appear within the window. The timestamps can occur in any order along the path.',
+        'Return true if there is a path between u and v whose edges all occur in [s, e], and false otherwise.',
         '返回是或否。路径上的边只要在窗口内出现过就可以，时间戳不必沿路径递增。',
       ),
       localise(
-        'A forest index records connectivity. Queries check whether the two vertices are connected in the forest, and the index adjusts the forest as new edges arrive.',
+        'The query uses the OEC-Forest for end time e. Starting at u and v, it follows parent links with timestamps of at least s. The vertices are connected if and only if the two searches meet.',
         '用森林索引保存连通信息。查询时在森林上判断两点能否相连，新边到达时通过调整森林结构更新索引。',
       ),
     ],
     example: localise(
-      'A–B appears at time 5 and B–C at time 2. In [2, 5], the path A–B–C connects A and C. In [3, 5], B–C falls outside the window and the path disappears.',
+      'Suppose the only edges are A–B at time 5 and B–C at time 2. For A and C, the query returns true for [2, 5]. Both edges lie in the window, even though their timestamps decrease along A–B–C. For [3, 5], it returns false because the window excludes B–C.',
       'A 和 B 在时刻 5 相连，B 和 C 在时刻 2 相连。查 [2, 5]，A 可以沿 A–B–C 到达 C。改查 [3, 5]，B–C 消失，A 和 C 就断开了。',
     ),
   },
@@ -588,24 +588,24 @@ demoData.papers = [
     updated_at: '2026-12-17',
     brief: [
       localise(
-        'Which vertices form groups in which every member has at least k neighbours within the group during a given time window?',
+        'Which vertices belong to a k-core in the graph projected onto a given time window?',
         '在指定时间段里，哪些顶点能组成一个群体，让每个成员在群体内都至少有 k 个邻居？',
       ),
       localise(
-        'An undirected temporal graph, a time window [s, e] and a positive integer k. Repeated interactions between the same pair of vertices in the window count as one edge.',
+        'An undirected temporal graph G, a time window [s, e], and a positive integer k. The projection includes one edge per vertex pair that interacts in [s, e].',
         '无向时态图、时间窗口 [s, e] 和正整数 k。将窗口内同一对顶点之间的多次交互合并为一条边。',
       ),
       localise(
-        'All k-cores in the window’s projected graph. Each is a maximal connected subgraph in which every vertex has degree at least k.',
+        'Return the set of all vertices that belong to a k-core in the projected graph. A k-core is a maximal connected induced subgraph with minimum degree at least k.',
         '返回窗口投影图中所有的 k-core，即内部最小度数至少为 k 的极大连通子图。',
       ),
       localise(
-        'For each vertex and k, the PHC-Index records key windows. Given a start time, it stores the earliest end time at which the vertex belongs to a k-core and compresses repeated information. A query uses binary search to locate the relevant window and check membership.',
+        'For a fixed start time s and threshold k, the PHC-Index records when each vertex first belongs to a k-core. PHC-Query uses binary search to find this time for each vertex and returns those whose times are at most e.',
         'PHC-Index 按顶点和 k 记录关键窗口。给定起点，索引保存顶点进入 k-core 所需的最早终点，再压缩重复信息。查询时二分查找对应的窗口，判断顶点是否满足条件。',
       ),
     ],
     example: localise(
-      'The window contains A–B, B–C, C–A and C–D. For k = 2, remove D first because it has only one neighbour. A, B and C still have two neighbours each, so they form a 2-core.',
+      'Suppose the projected graph has edges A–B, B–C, C–A and C–D. For k = 2, the query returns {A, B, C}. Vertex D has only one neighbour, while each vertex in the triangle has two neighbours within it.',
       '窗口里有 A–B、B–C、C–A、C–D 四条边。取 k = 2，D 只有一个邻居，先被移除。A、B、C 仍各有两个邻居，组成一个 2-core。',
     ),
   },
