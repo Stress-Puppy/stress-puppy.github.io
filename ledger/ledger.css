@@ -504,6 +504,8 @@ html:lang(en) .chart-list .chart-row[data-field=category] {
     font-size:13px;
   }
   html:lang(en) .chart-row .row-count { display:none }
+  html:lang(en) .chart-row .slice-label { gap:3px }
+  html:lang(en) .chart-row .cat-art { width:22px; height:22px }
 }
 @media (min-width:981px) and (max-width:1180px) {
   html:lang(en) .brand-top { font-size:17px; gap:7px }
@@ -528,4 +530,12 @@ html:lang(en) .chart-list .chart-row[data-field=category] {
   .demo-label { padding-inline:6px; font-size:11px }
   html:lang(en) .nav-item { font-size:12px }
   html:lang(en) .panel-title h2 { font-size:15px; gap:5px }
+}
+
+/* Allow the year in fortnight ranges and the full net cash flow label on small screens. */
+@media (max-width:420px) {
+  html:lang(en) .cycle-tools.toolbar.period-tools .period .date-title { font-size:clamp(11px,3.45vw,14px) }
+  html:lang(en) .cycle-tools .fixed-switch { font-size:11px; gap:4px }
+  html:lang(en) .fortnight-summary .icon { width:12px }
+  html:lang(en) .fortnight-summary span { font-size:clamp(11px,3vw,12px) }
 }

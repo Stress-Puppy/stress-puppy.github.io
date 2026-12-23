@@ -67,7 +67,7 @@ const renderCharts = (() => {
           .map((day, index) => {
             const x = left + index * step;
             const count = day[metric];
-            const label = `${day.date} · ${describeCount(metric, count)}`;
+            const label = `${displayDate(day.date)} · ${describeCount(metric, count)}`;
             const height = Math.max(2, bottom - y(count));
             const tick = index % Math.ceil(days / 5) === 0 || index === days - 1;
             return `<g class="chart-bar" role="button" tabindex="${index === days - 1 ? 0 : -1}" data-chart-day="${day.date}" aria-label="${label}">
@@ -88,12 +88,12 @@ const renderCharts = (() => {
           .map((day, index) => {
             const total = day.papers + day.logs + day.ideas;
             const level = total < 2 ? total : total < 4 ? 2 : 3;
-            return `<button type="button" class="activity-cell level-${level}" tabindex="${index === days - 1 ? 0 : -1}" data-heat-day="${day.date}" aria-label="${localise(`${day.date}, ${describeCount('papers', day.papers)}, ${describeCount('logs', day.logs)}, ${describeCount('ideas', day.ideas)}`, `${day.date}，读完 ${day.papers} 篇论文，${day.logs} 条记录，${day.ideas} 个新 Idea`)}"></button>`;
+            return `<button type="button" class="activity-cell level-${level}" tabindex="${index === days - 1 ? 0 : -1}" data-heat-day="${day.date}" aria-label="${localise(`${displayDate(day.date)}, ${describeCount('papers', day.papers)}, ${describeCount('logs', day.logs)}, ${describeCount('ideas', day.ideas)}`, `${day.date}，读完 ${day.papers} 篇论文，${day.logs} 条记录，${day.ideas} 个新 Idea`)}"></button>`;
           })
           .join('')}
       </div>
       <div class="activity-legend"><span>${localise('Less', '少')}</span><i class="level-0"></i><i class="level-1"></i><i class="level-2"></i><i class="level-3"></i><span>${localise('More', '多')}</span></div>
-      <p id="heat-detail" class="chart-selected" aria-live="polite">${localise('Hover over a square or select it to see that day’s activity.', '悬停或点击日期方格查看详情。')}</p>`;
+      <p id="heat-detail" class="chart-selected" aria-live="polite">${localise('Hover over or select a square to see that day’s activity.', '悬停或点击日期方格查看详情。')}</p>`;
   }
 
   // Each chart takes one tab stop even in the 90-day view.
@@ -141,7 +141,7 @@ const renderCharts = (() => {
       head(
         localise('Progress', '进度图表'),
         'RESEARCH INSIGHTS',
-        localise('How’s the factory doing?', '工厂有在好好运行吗'),
+        localise('Explore reading, log entries and new ideas by project.', '工厂有在好好运行吗'),
       ) +
       `
       <div class="toolbar">
@@ -152,13 +152,13 @@ const renderCharts = (() => {
           <option value="">${localise('All projects', '全部项目')}</option>
           ${state.projects.map((item) => `<option value="${esc(item.id)}" ${item.id === projectId ? 'selected' : ''}>${esc(item.title)}</option>`).join('')}
         </select>
-        <span class="result-count">${daily[0].date} — ${demoToday}</span>
+        <span class="result-count">${displayDate(daily[0].date)}${localise(' – ', ' — ')}${displayDate(demoToday)}</span>
       </div>
       <section class="stats">
-        ${stat(localise('Papers read', '本期读完论文'), total('papers'), localise('By date finished', '按论文的阅读日期统计'), 'book')}
-        ${stat(localise('Days logged', '本期记录天数'), daily.filter((day) => day.logs).length, localise('Each day counts once', '同一天多条记录计为一天'), 'calendar')}
-        ${stat(localise('New ideas', '本期新增 Idea'), total('ideas'), localise('By date added', '按创建日期统计'), 'bulb')}
-        ${stat(localise('Tasks done', '目前完成的任务'), tasks.filter((task) => task.done).length, localise(countText(tasks.length, 'task') + ' in total', `共 ${tasks.length} 项任务 · 不限时间`), 'check')}
+        ${stat(localise('Papers read', '本期读完论文'), total('papers'), localise('By completion date', '按论文的阅读日期统计'), 'book')}
+        ${stat(localise('Days with entries', '本期记录天数'), daily.filter((day) => day.logs).length, localise('One or more entries', '同一天多条记录计为一天'), 'calendar')}
+        ${stat(localise('New ideas', '本期新增 Idea'), total('ideas'), localise('By creation date', '按创建日期统计'), 'bulb')}
+        ${stat(localise('Tasks completed', '目前完成的任务'), tasks.filter((task) => task.done).length, localise(countText(tasks.length, 'task') + ' · All dates', `共 ${tasks.length} 项任务 · 不限时间`), 'check')}
       </section>
       <section class="panel chart-panel">
         <div class="panel-head">
@@ -174,7 +174,7 @@ const renderCharts = (() => {
         </div>
         <div class="chart-body">
           ${bars(daily)}
-          <div class="chart-selected" id="chart-selected" aria-live="polite">${localise('Hover over a bar or select it to see the daily count.', '悬停或点击柱状图，查看当天数量。')}</div>
+          <div class="chart-selected" id="chart-selected" aria-live="polite">${localise('Hover over or select a bar to see the daily count.', '悬停或点击柱状图，查看当天数量。')}</div>
         </div>
       </section>
       <div class="insights-grid">
@@ -182,11 +182,11 @@ const renderCharts = (() => {
           <div class="panel-head"><h2>${localise('Research activity', '研究活动')}</h2><span class="small muted">${localise(countText(active, 'active day'), `${active} 个活跃日`)}</span></div>
           <div class="panel-body">
             ${heatmap(daily)}
-            <p class="chart-footnote">${localise('A day counts as active if you finish a paper, add an idea or log an entry.', '当天有读完论文、新增 Idea 或每日记录即计为活跃。')}</p>
+            <p class="chart-footnote">${localise('An active day has at least one finished paper, new idea or log entry. Darker squares indicate more activity.', '当天有读完论文、新增 Idea 或每日记录即计为活跃。')}</p>
           </div>
         </section>
         <section class="panel">
-          <div class="panel-head"><h2>${localise('Project tasks', '项目任务完成情况')}</h2><span class="small muted">${localise('Current progress', '当前状态')}</span></div>
+          <div class="panel-head"><h2>${localise('Project tasks', '项目任务完成情况')}</h2><span class="small muted">${localise('All dates', '当前状态')}</span></div>
           <div class="panel-body">
             ${projects
               .map(
@@ -201,7 +201,7 @@ const renderCharts = (() => {
           </div>
         </section>
       </div>
-      <p class="chart-footnote">${localise('Reading totals include papers marked as read with a completion date. Task progress is shown as at 22 December 2026.', '阅读统计仅包含“已读”且填写阅读日期的论文。任务完成比例按演示截止日统计。')}</p>`;
+      <p class="chart-footnote">${localise('Only papers marked as read with a recorded completion date count towards the reading total. Task progress includes all tasks as of 22 December 2026, regardless of the date range.', '阅读统计仅包含“已读”且填写阅读日期的论文。任务完成比例按演示截止日统计。')}</p>`;
 
     $('#chart-project').addEventListener('change', (event) => {
       projectId = event.target.value;

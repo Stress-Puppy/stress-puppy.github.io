@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f8f6ff">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>日常小记 · 预览版</title>
+<title data-zh="日常小记 · 预览版">Daily Notes · Demo</title>
 <link rel="icon" href="data:,">
 <style>
 :root{
@@ -314,6 +314,45 @@ dialog p{color:var(--muted);font-size:14px;line-height:1.65;margin:16px 0 21px}
 .act:disabled:hover>.art{transform:none}
 @media(max-width:540px){.fiction{padding:7px 9px;font-size:12px}h1{font-size:19px}}
 @media(max-width:350px){.flick{display:none}.fiction{font-size:11px}}
+.top{gap:12px;flex-wrap:wrap}
+.fiction{margin-left:auto}
+#language{display:grid;place-items:center;min-height:38px;padding:0 15px;border-radius:22px;background:white;border:1px solid #ded3f2;color:#60468c;text-decoration:none;font-size:14px;font-weight:600}
+#language:hover{background:var(--lilac)}
+#language:focus-visible{outline:3px solid #8956dc;outline-offset:2px}
+:lang(en):is(h1,.week span){letter-spacing:0}
+#shortMonth,html:lang(en) #monthMenu b{display:none}
+html:lang(en) #monthNum,html:lang(en) #shortMonth{font:800 clamp(25px,2.3vw,36px)/1.2 var(--number);letter-spacing:-.035em;color:#533b8f}
+html:lang(en) #monthMenu .down{align-self:center;margin:0}
+html:lang(en) #date{flex-wrap:wrap;row-gap:0;letter-spacing:0}
+html:lang(en) #date #weekday{letter-spacing:0}
+html:lang(en) .act{letter-spacing:0;font-size:clamp(13px,1.3vw,16px)}
+@container (max-width:620px){html:lang(en) .number small{display:none}}
+@media(max-width:1300px){
+  html:lang(en) #shortMonth{display:inline;font-size:clamp(28px,2.8vw,36px)}
+  html:lang(en) #monthNum{display:none}
+}
+@media(max-width:915px){
+  html:lang(en) #shortMonth{font-size:25px}
+  html:lang(en) #date{font-size:17px;gap:5px}
+  html:lang(en) #weekday{font-size:12px}
+}
+@media(max-width:570px){
+  .top{gap:8px}
+  .fiction{order:3;flex-basis:100%;margin:0;padding:0;background:transparent;border:none;font-size:12px}
+  #language{margin-left:auto;min-height:34px;font-size:13px}
+  html:lang(en) .actions{grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:9px}
+  html:lang(en) .act{height:88px;justify-content:center;padding:0;font-size:14px}
+  html:lang(en) .act i{top:8px;right:8px}
+  html:lang(en) .act>.art{width:34px;height:34px}
+  html:lang(en) .act em{font-size:11px}
+}
+@media(max-width:455px){
+  html:lang(en) #shortMonth{font-size:21px}
+  html:lang(en) #today{padding:0 8px}
+  html:lang(en) nav{gap:4px}
+  html:lang(en) .kitten{width:124px;left:47%}
+}
+@media(max-width:395px){html:lang(en) .kitten{display:none}}
 </style>
 </head>
 <body>
@@ -409,20 +448,21 @@ dialog p{color:var(--muted);font-size:14px;line-height:1.65;margin:16px 0 21px}
 
 <div class="page">
   <header class="top">
-    <h1><svg class="art flower" aria-hidden="true"><use href="#flower"/></svg>日常小记<svg class="flick" viewBox="0 0 30 30" aria-hidden="true"><path d="m5 13 3-9m4 14 10-9m-5 16 9-2" stroke-linecap="round" stroke-width="4" stroke="#ff9978"/></svg></h1>
-    <div class="fiction">只读预览 · 虚构数据</div></header>
+    <h1><svg class="art flower" aria-hidden="true"><use href="#flower"/></svg><span data-zh="日常小记">Daily Notes</span><svg class="flick" viewBox="0 0 30 30" aria-hidden="true"><path d="m5 13 3-9m4 14 10-9m-5 16 9-2" stroke-linecap="round" stroke-width="4" stroke="#ff9978"/></svg></h1>
+    <div class="fiction" data-zh="只读预览 · 虚构数据">Read-only demo · Fictional entries</div>
+    <a id="language" href="?lang=zh" lang="zh-CN" hreflang="zh-CN" aria-label="切换到中文">中文</a></header>
   <main>
-    <section class="calendar card" aria-label="月历">
+    <section class="calendar card" aria-label="Monthly calendar" data-zh-aria-label="月历">
       <div class="banner">
         <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
         <div class="rings right" aria-hidden="true"><i></i><i></i><i></i></div>
         <div class="anchor">
-          <button id="monthMenu" aria-controls="months" aria-expanded="false" title="选择年份和月份"><span id="monthNum"></span><b>月</b><span id="year"></span><svg class="art down" aria-hidden="true"><use href="#down"/></svg></button>
+          <button id="monthMenu" aria-controls="months" aria-expanded="false" title="Choose a month and year" data-zh-title="选择年份和月份"><span id="monthNum"></span><span id="shortMonth" aria-hidden="true"></span><b data-zh="月"></b><span id="year"></span><svg class="art down" aria-hidden="true"><use href="#down"/></svg></button>
           <div id="months" class="popover" hidden>
             <div class="yearRow">
-              <button class="bare" id="prevYear" aria-label="上一年"><svg class="art prev" aria-hidden="true"><use href="#prev"/></svg></button>
-              <label><input id="pickYear" inputmode="numeric" aria-label="年份" maxlength="4"> 年</label>
-              <button class="bare" id="nextYear" aria-label="下一年"><svg class="art next" aria-hidden="true"><use href="#next"/></svg></button>
+              <button class="bare" id="prevYear" aria-label="Previous year" data-zh-aria-label="上一年"><svg class="art prev" aria-hidden="true"><use href="#prev"/></svg></button>
+              <label><input id="pickYear" inputmode="numeric" aria-label="Year" data-zh-aria-label="年份" maxlength="4"><span data-zh=" 年"></span></label>
+              <button class="bare" id="nextYear" aria-label="Next year" data-zh-aria-label="下一年"><svg class="art next" aria-hidden="true"><use href="#next"/></svg></button>
             </div>
             <div id="choices"></div>
           </div>
@@ -466,40 +506,40 @@ dialog p{color:var(--muted);font-size:14px;line-height:1.65;margin:16px 0 21px}
   </g>
 </svg>
 
-        <nav aria-label="切换月份">
-          <button id="prevMonth" aria-label="上个月" title="上个月"><svg class="art prev" aria-hidden="true"><use href="#prev"/></svg></button>
-          <button id="today" title="回到今天">今天</button>
-          <button id="nextMonth" aria-label="下个月" title="下个月"><svg class="art next" aria-hidden="true"><use href="#next"/></svg></button>
+        <nav aria-label="Calendar navigation" data-zh-aria-label="切换月份">
+          <button id="prevMonth" aria-label="Previous month" data-zh-aria-label="上个月" title="Previous month" data-zh-title="上个月"><svg class="art prev" aria-hidden="true"><use href="#prev"/></svg></button>
+          <button id="today" title="Go to today" data-zh-title="回到今天" data-zh="今天">Today</button>
+          <button id="nextMonth" aria-label="Next month" data-zh-aria-label="下个月" title="Next month" data-zh-title="下个月"><svg class="art next" aria-hidden="true"><use href="#next"/></svg></button>
         </nav>
       </div>
       <div class="days-area">
-        <div class="week" aria-hidden="true"><span>周一</span><span>周二</span><span>周三</span><span>周四</span><span>周五</span><span>周六</span><span>周日</span></div>
-        <div id="days" aria-label="选择日期" role="group"></div>
+        <div class="week" aria-hidden="true"><span data-zh="周一">Mon</span><span data-zh="周二">Tue</span><span data-zh="周三">Wed</span><span data-zh="周四">Thu</span><span data-zh="周五">Fri</span><span data-zh="周六">Sat</span><span data-zh="周日">Sun</span></div>
+        <div id="days" aria-label="Choose a date" data-zh-aria-label="选择日期" role="group"></div>
       </div>
     </section>
     <aside>
       <div class="notePlace">
         <section class="note" aria-labelledby="noteTitle">
-          <div class="noteHeading"><h2 id="noteTitle"><svg class="art pencil" aria-hidden="true"><use href="#pencil"/></svg>随手记</h2>
-            <button id="enlarge" class="bare" aria-label="展开便签" title="展开便签"><svg class="art zoom" aria-hidden="true"><use href="#zoom"/></svg></button>
+          <div class="noteHeading"><h2 id="noteTitle"><svg class="art pencil" aria-hidden="true"><use href="#pencil"/></svg><span data-zh="随手记">Pinned note</span></h2>
+            <button id="enlarge" class="bare" aria-label="Expand note" data-zh-aria-label="展开便签" title="Expand note" data-zh-title="展开便签"><svg class="art zoom" aria-hidden="true"><use href="#zoom"/></svg></button>
           </div>
-          <textarea readonly id="note" aria-label="固定便签" placeholder="写点什么吧…" spellcheck="false"></textarea>
+          <textarea readonly id="note" aria-label="Pinned note" data-zh-aria-label="固定便签" spellcheck="false"></textarea>
         </section>
       </div>
       <section class="record card" aria-labelledby="date">
         <h2 id="date" aria-live="polite"><svg class="art miniCal" aria-hidden="true"><use href="#miniCal"/></svg><span id="selectedDate"></span><small id="weekday"></small></h2>
         <div class="actions">
-          <button disabled class="act acid" data-act="acid"><svg class="art acid" aria-hidden="true"><use href="#acid"/></svg><span>水杨酸</span><i><svg class="art tick" aria-hidden="true"><use href="#tick"/></svg></i></button>
-          <button disabled class="act period" data-act="period"><svg class="art period" aria-hidden="true"><use href="#period"/></svg><span>生理期</span><i><svg class="art tick" aria-hidden="true"><use href="#tick"/></svg></i></button>
-          <button disabled class="act supplement" data-act="supplement"><svg class="art supplement" aria-hidden="true"><use href="#supplement"/></svg><span>保健品</span><i><svg class="art tick" aria-hidden="true"><use href="#tick"/></svg></i></button>
-          <button disabled class="act wash" data-act="wash"><svg class="art wash" aria-hidden="true"><use href="#wash"/></svg><span>洗头</span><i><svg class="art tick" aria-hidden="true"><use href="#tick"/></svg></i></button>
+          <button disabled class="act acid" data-act="acid"><svg class="art acid" aria-hidden="true"><use href="#acid"/></svg><span data-zh="水杨酸">Salicylic acid</span><i><svg class="art tick" aria-hidden="true"><use href="#tick"/></svg></i></button>
+          <button disabled class="act period" data-act="period"><svg class="art period" aria-hidden="true"><use href="#period"/></svg><span data-zh="生理期">Period</span><i><svg class="art tick" aria-hidden="true"><use href="#tick"/></svg></i></button>
+          <button disabled class="act supplement" data-act="supplement"><svg class="art supplement" aria-hidden="true"><use href="#supplement"/></svg><span data-zh="保健品">Supplements</span><i><svg class="art tick" aria-hidden="true"><use href="#tick"/></svg></i></button>
+          <button disabled class="act wash" data-act="wash"><svg class="art wash" aria-hidden="true"><use href="#wash"/></svg><span data-zh="洗头">Hair wash</span><i><svg class="art tick" aria-hidden="true"><use href="#tick"/></svg></i></button>
         </div>
       </section>
     </aside>
   </main>
   <div id="warning" role="alert" hidden></div>
 </div>
-<dialog id="largeNote" aria-label="随手记"></dialog>
+<dialog id="largeNote" aria-label="Pinned note" data-zh-aria-label="随手记"></dialog>
 
 <script>
 (() => {
@@ -507,9 +547,25 @@ dialog p{color:var(--muted);font-size:14px;line-height:1.65;margin:16px 0 21px}
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const art = id => '<svg aria-hidden="true" class="art '+id+'"><use href="#'+id+'"/></svg>';
-const names = {acid:'水杨酸',period:'生理期',supplement:'保健品',wash:'洗头'};
-const types = Object.keys(names).filter(k=>k!=='period');
-const week = '日一二三四五六';
+const url = new URL(location.href);
+const zh = url.searchParams.get('lang') === 'zh';
+const language = $('#language');
+if(zh){
+  document.documentElement.lang='zh-CN';
+  for(const el of $$('[data-zh]')) el.textContent=el.dataset.zh;
+  for(const attr of ['title','aria-label']){
+    for(const el of $$('[data-zh-'+attr+']')) el.setAttribute(attr,el.getAttribute('data-zh-'+attr));
+  }
+  language.lang='en';
+  language.hreflang='en';
+  language.textContent='English';
+  language.setAttribute('aria-label','Switch to English');
+  url.searchParams.delete('lang');
+}else url.searchParams.set('lang','zh');
+const names=Object.fromEntries($$('.act').map(b=>[b.dataset.act,b.querySelector('span').textContent]));
+const week=zh ? '日一二三四五六' : ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const shortMonth=m=>months[m-1].slice(0,3);
 const pad = n => String(n).padStart(2,'0');
 const localToday = () => {
   const d = new Date();
@@ -525,14 +581,15 @@ const minDate = '1000-01-01', maxDate = '9999-12-31';
 const validDay = s => typeof s==='string' && /^\d{4}-\d\d-\d\d$/.test(s) && minDate<=s && s<=maxDate && key(...parts(s))===s;
 function nice(s,year=false){
   const [y,m,d] = parts(s);
-  return (year?y+'年':'')+m+'月'+d+'日';
+  return zh ? (year?y+'年':'')+m+'月'+d+'日' : d+' '+months[m-1]+(year?' '+y:'');
 }
 const between = (d,a,b) => d>=a && d<=b;
-let today = localToday(), selected = today;
+let today = localToday(), selected = validDay(url.searchParams.get('date')) ? url.searchParams.get('date') : today;
 let data = {v:1,note:'',days:{},periods:[]};
 
 const note=$('#note'),large=$('#largeNote');
-note.value='周五下班去花店买一束小雏菊 🌼\n\n周末野餐\n☐ 带上相机和野餐垫\n☐ 做一壶柠檬茶';
+note.value=zh ? '周五下班去花店买一束小雏菊 🌼\n\n周末野餐\n☐ 带上相机和野餐垫\n☐ 做一壶柠檬茶' :
+  'Buy daisies on Friday 🌼\n\nWeekend picnic\n☐ Pack camera and picnic rug\n☐ Make lemon iced tea';
 function examples(y,m){
   data.days={};data.periods=[];
   for(let relative=-1;relative<=1;relative++){
@@ -553,7 +610,7 @@ const expand = $('#enlarge');
 function sizeNote(open){
   const panel=$('.note'), pos=note.selectionStart, end=note.selectionEnd, scroll=note.scrollTop;
   (open?large:$('.notePlace')).append(panel);
-  const label=open?'收起便签':'展开便签';
+  const label=zh ? (open?'收起便签':'展开便签') : (open?'Collapse note':'Expand note');
   expand.setAttribute('aria-label',label);
   expand.title=label; expand.innerHTML=art(open?'shrink':'zoom');
   if(open){large.showModal();note.focus();}else expand.focus({preventScroll:true});
@@ -571,9 +628,13 @@ function eventsFor(d){
 function render(focus=false){
   const [y,m]=parts(selected);
   examples(y,m);
-  $('#monthNum').textContent=m;
+  if(selected===today)url.searchParams.delete('date');
+  else url.searchParams.set('date',selected);
+  language.href=url.href;
+  $('#monthNum').textContent=zh?m:months[m-1];
+  $('#shortMonth').textContent=zh?'':shortMonth(m);
   $('#year').textContent=y;
-  $('#monthMenu').setAttribute('aria-label',y+'年'+m+'月，选择年月');
+  $('#monthMenu').setAttribute('aria-label',zh ? y+'年'+m+'月，选择年月' : months[m-1]+' '+y+', choose a month and year');
   $('#prevMonth').disabled=selected.slice(0,7)===minDate.slice(0,7);
   $('#nextMonth').disabled=selected.slice(0,7)===maxDate.slice(0,7);
   const first=key(y,m,1),offset=(weekIndex(first)+6)%7;
@@ -592,22 +653,25 @@ function render(focus=false){
       if(period.start===d || i%7===0)cls+=' begin';
       if((period.end??today)===d || i%7===6)cls+=' finish';
     }
-    const desc=nice(d,true)+' 星期'+week[weekend]+(current?' 今天':'')+(items.length?'，'+items.map(k=>names[k]).join('、'):'');
+    const desc=zh
+      ? nice(d,true)+' 星期'+week[weekend]+(current?' 今天':'')+(items.length?'，'+items.map(k=>names[k]).join('、'):'')
+      : [week[weekend]+' '+nice(d,true),current?'Today':'',...items.map(k=>names[k])].filter(Boolean).join(', ');
     html.push('<button class="'+cls+'" data-date="'+d+'" aria-label="'+desc+'" aria-pressed="'+active+'" tabindex="'+(active?0:-1)+'" '+(current?'aria-current="date"':'')+'>'+
-      '<span class="number"><span>'+parts(d)[2]+'</span>'+(current?'<small>今天</small>':'')+'</span>'+
+      '<span class="number"><span>'+parts(d)[2]+'</span>'+(current?'<small>'+(zh?'今天':'Today')+'</small>':'')+'</span>'+
       '<span class="icons">'+items.map(art).join('')+'</span></button>');
   }
   days.innerHTML=html.join('');
   $('#selectedDate').textContent=nice(selected);
-  $('#weekday').textContent='星期'+week[weekIndex(selected)];
+  $('#weekday').textContent=(zh?'星期':'')+week[weekIndex(selected)];
   const active=eventsFor(selected), p=periodAt(selected);
   for(const button of $$('.act')){
     const id=button.dataset.act;
     button.setAttribute('aria-pressed',active.includes(id));
     if(id==='period'){
       const day=p?serial(selected)-serial(p.start)+1:0;
-      const caption=p?(p.end===null?'进行中<bdi> · 第'+day+'天</bdi>':'第'+day+'天'):'';
-      button.querySelector('span').innerHTML='生理期'+(caption?'<em>'+caption+'</em>':'');
+      const caption=!p?'':zh ? (p.end===null?'进行中<bdi> · 第'+day+'天</bdi>':'第'+day+'天')
+        : (p.end===null?'Ongoing · ':'')+'Day '+day;
+      button.querySelector('span').innerHTML=names.period+(caption?'<em>'+caption+'</em>':'');
     }
   }
   if(focus)days.querySelector('[aria-pressed=true]')?.focus({preventScroll:true});
@@ -673,7 +737,7 @@ function showMonths(y){
   pickYear.value=y;
   $('#prevYear').disabled=y<=1000;$('#nextYear').disabled=y>=9999;
   const [cy,cm]=parts(selected);
-  $('#choices').innerHTML=Array.from({length:12},(_,i)=>'<button data-month="'+(i+1)+'" aria-pressed="'+(cy===y&&cm===i+1)+'">'+(i+1)+'月</button>').join('');
+  $('#choices').innerHTML=Array.from({length:12},(_,i)=>'<button data-month="'+(i+1)+'" aria-pressed="'+(cy===y&&cm===i+1)+'">'+(zh?(i+1)+'月':shortMonth(i+1))+'</button>').join('');
 }
 function yearValue(){return /^[1-9]\d{3}$/.test(pickYear.value)?Number(pickYear.value):parts(selected)[0];}
 $('#prevYear').onclick=()=>showMonths(Math.max(1000,yearValue()-1));

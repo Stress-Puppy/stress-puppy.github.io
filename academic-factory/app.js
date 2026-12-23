@@ -121,13 +121,13 @@ const progressHTML = (p) => {
 };
 const dueText = (date) =>
   date
-    ? `<span class="${date < demoToday ? 'overdue' : ''}">${esc(date)}${date < demoToday ? localise(' · Overdue', ' · 已逾期') : ''}</span>`
+    ? `<span class="${date < demoToday ? 'overdue' : ''}">${localise('Due ', '')}${esc(displayDate(date))}${date < demoToday ? localise(' · Overdue', ' · 已逾期') : ''}</span>`
     : localise('No due date', '未设截止日期');
 function miniProject(p) {
   return `<article class="mini-project"><div class="mini-project-head"><button class="row-title" data-action="view:projects" data-id="${esc(p.id)}">${esc(p.title)}</button>${badge(p.status)}</div>${progressHTML(p)}</article>`;
 }
 function projectCard(p) {
-  return `<article class="project-card"><div class="card-top"><span class="card-symbol">${icon('folder')}</span>${badge(p.status)}</div><button class="row-title" data-action="view:projects" data-id="${esc(p.id)}">${esc(p.title)}</button><p class="card-goal">${esc(p.goal || localise('No project goal yet.', '还没有填写研究目标。'))}</p>${progressHTML(p)}<div class="card-foot"><span>${p.status === statusNames.done ? `${statusNames.done}${p.due_date ? ' · ' + esc(p.due_date) : ''}` : dueText(p.due_date)}</span><button class="text-button" data-action="view:projects" data-id="${esc(p.id)}">${localise('View project', '查看项目')}</button></div></article>`;
+  return `<article class="project-card"><div class="card-top"><span class="card-symbol">${icon('folder')}</span>${badge(p.status)}</div><button class="row-title" data-action="view:projects" data-id="${esc(p.id)}">${esc(p.title)}</button><p class="card-goal">${esc(p.goal || localise('No project goal yet.', '还没有填写研究目标。'))}</p>${progressHTML(p)}<div class="card-foot"><span>${p.status === statusNames.done ? localise(p.due_date ? 'Due date · ' + esc(displayDate(p.due_date)) : 'No due date', `${statusNames.done}${p.due_date ? ' · ' + esc(p.due_date) : ''}`) : dueText(p.due_date)}</span><button class="text-button" data-action="view:projects" data-id="${esc(p.id)}">${localise('View project', '查看项目')}</button></div></article>`;
 }
 function ideaCard(i) {
   const n = ideaPapers.filter((l) => l.idea_id === i.id).length;
@@ -147,12 +147,12 @@ function logBadge(category = logTypes.progress) {
 const themeNames = {
   'coral-mint': localise('Coral & mint', '薄荷橙'),
   'lilac-yellow': localise('Lilac & yellow', '紫与黄'),
-  'sky-peach': localise('Sky & peach', '蓝与粉'),
+  'sky-peach': localise('Sky blue & peach', '蓝与粉'),
   'lemon-lake': localise('Lemon & lake blue', '柠檬湖蓝'),
   'peach-berry': localise('Peach & berry', '蜜桃莓果'),
   'apricot-indigo': localise('Apricot & indigo', '杏橙靛蓝'),
   'lavender-mint': localise('Lavender & mint', '紫韵薄荷'),
-  'sea-orange': localise('Sea & orange', '海盐橘子'),
+  'sea-orange': localise('Sea blue & orange', '海盐橘子'),
 };
 function applyTheme(value) {
   const theme = Object.hasOwn(themeNames, value) ? value : 'coral-mint';
@@ -186,21 +186,24 @@ document.addEventListener('keydown', (event) => {
 const pageCopy = {
   papers: [
     localise('READING LIST', 'PAPER LIBRARY'),
-    localise('Two papers on temporal graphs, with examples and reading notes.', '待分类处理的新货'),
+    localise('Two papers on temporal graph queries, each with a worked example.', '待分类处理的新货'),
   ],
   ideas: [
     localise('RESEARCH QUESTIONS', 'IDEA INBOX'),
-    localise('Which idea should we test next?', '这次一定！'),
+    localise('Explore the questions behind each project and how to test them.', '这次一定！'),
   ],
   knowledge: [
     'KNOWLEDGE BASE',
-    localise('Things worth remembering from the field and the library.', '今天又学了些什么没用的捏'),
+    localise(
+      'Field observations, research methods and notes from the reading list.',
+      '今天又学了些什么没用的捏',
+    ),
   ],
   projects: [
     'RESEARCH PROJECTS',
-    localise('Follow each project from the first sketch to the final task.', '冲鸭，胜利就在前方'),
+    localise('Check deadlines, review tasks and explore related notes.', '冲鸭，胜利就在前方'),
   ],
-  logs: [localise('FIELD JOURNAL', 'DAILY LOG'), ''],
+  logs: [localise('RESEARCH JOURNAL', 'DAILY LOG'), ''],
 };
 const main = $('#main');
 const dialog = $('#details');
@@ -268,7 +271,7 @@ function knowledgeCard(item) {
     <div class="card-top"><span class="card-symbol">${icon('book')}</span>${projectTag(item.project_id)}</div>
     ${detailLink('knowledge', item)}<p class="card-goal">${esc(item.content.split('\n')[0])}</p>
     <div class="tags">${tags(item)}</div>
-    <div class="card-foot"><span>${item.updated_at}</span>${detailLink('knowledge', item, localise('View note', '查看知识'), 'text-button')}</div>
+    <div class="card-foot"><span>${localise('Updated ', '')}${displayDate(item.updated_at)}</span>${detailLink('knowledge', item, localise('View note', '查看知识'), 'text-button')}</div>
   </article>`;
 }
 function logCard(log) {
@@ -283,7 +286,7 @@ function taskList(tasks, showProject = false) {
     .map(
       (t) => `<div class="task-row">
     <span class="task-mark ${t.done ? 'finished' : ''}" aria-label="${t.done ? statusNames.done : localise('To do', '待办')}">${t.done ? icon('check') : ''}</span>
-    <div class="row-main">${esc(t.title)}<div class="row-meta">${showProject ? esc(project(t.project_id).title) + ' · ' : ''}${t.done ? statusNames.done : localise('Due ' + esc(t.due_date), esc(t.due_date) + ' 截止')}</div></div>
+    <div class="row-main">${esc(t.title)}<div class="row-meta">${showProject ? esc(project(t.project_id).title) + ' · ' : ''}${t.done ? statusNames.done : localise('Due ' + esc(displayDate(t.due_date)), esc(t.due_date) + ' 截止')}</div></div>
   </div>`,
     )
     .join('');
@@ -295,15 +298,16 @@ function renderOverview() {
   const logDays = new Set(state.logs.map((l) => l.date)).size;
   const date = new Intl.DateTimeFormat(localise('en-AU', 'zh-CN'), {
     month: 'long',
+    year: chinese ? undefined : 'numeric',
     day: 'numeric',
     weekday: 'long',
     timeZone: 'UTC',
   }).format(new Date(demoToday));
   main.innerHTML =
     head(
-      localise('What shall we make today?', '今天制造点啥呢'),
+      localise('What’s on today?', '今天制造点啥呢'),
       'TODAY AT THE FACTORY',
-      date + localise(' · Let’s get going!', ' · 猛猛蹬，蹬起来'),
+      chinese ? date + ' · 猛猛蹬，蹬起来' : date,
       `<a class="button primary" href="#papers">${icon('book')}${localise('Browse papers', '浏览论文')}</a>`,
     ) +
     `
@@ -321,11 +325,11 @@ function renderOverview() {
       <div class="stack">
         ${panel(
           'logs',
-          localise('Today’s log', '今日记录'),
+          localise('Latest entry', '今日记录'),
           `<div class="panel-body latest-log">
           <div class="tags">${logBadge(log.category)}${projectTag(log.project_id)}</div>
           ${detailLink('logs', log)}<p class="sample-text">${esc(log.content)}</p>
-          ${detailLink('logs', log, localise('Read entry →', '查看记录 →'), 'text-button')}</div>`,
+          ${detailLink('logs', log, localise('View entry →', '查看记录 →'), 'text-button')}</div>`,
         )}
         ${panel('projects', localise('Up next', '接下来干点啥呢'), `<div class="panel-body task-preview">${taskList(todo.slice(0, 3), true)}</div>`)}
       </div>
@@ -336,12 +340,12 @@ function renderList(kind) {
   const f = filters[kind];
   const key = 'status' in f ? 'status' : 'category' in f ? 'category' : '';
   const label =
-    key === 'category' ? localise('All categories', '全部类型') : localise('All statuses', '全部状态');
+    key === 'category' ? localise('All categories', '全部类型') : localise('Any status', '全部状态');
   main.innerHTML =
     head(labels[kind], ...pageCopy[kind]) +
     `
     <div class="toolbar">
-      <div class="search">${icon('search')}<input type="search" aria-label="${localise(`Search ${plural[kind]}`, `搜索${singular[kind]}`)}" placeholder="${localise('Search titles or keywords…', '搜索标题或关键词…')}" data-filter="q" value="${esc(f.q)}"></div>
+      <div class="search">${icon('search')}<input type="search" aria-label="${localise(`Search ${plural[kind]}`, `搜索${singular[kind]}`)}" placeholder="${localise('Search by keyword…', '搜索标题或关键词…')}" data-filter="q" value="${esc(f.q)}"></div>
       ${
         key
           ? `<select aria-label="${label}" data-filter="${key}"><option value="">${label}</option>
@@ -394,7 +398,7 @@ function renderList(kind) {
       results.innerHTML = `<div class="stack">${dates
         .map(
           (date) => `<section class="log-group">
-        <div class="log-date"><strong>${date.slice(-2)}</strong>${date.slice(0, 7)}</div>
+        <div class="log-date"><strong>${localise(Number(date.slice(-2)), date.slice(-2))}</strong>${logMonth(date)}</div>
         <div>${rows
           .filter((log) => log.date === date)
           .map(logCard)
@@ -430,7 +434,7 @@ function related(kind, items, title = localise('Related ' + plural[kind], '相�
       kind === 'papers'
         ? paperRow(item, true)
         : `<div class="related-item">${detailLink(kind, item)}
-      ${item.status ? badge(item.status) : `<span class="row-meta">${item.date || ''}</span>`}</div>`,
+      ${item.status ? badge(item.status) : `<span class="row-meta">${displayDate(item.date) || ''}</span>`}</div>`,
     )
     .join('');
   return section(title + ' · ' + items.length, list);
@@ -448,13 +452,13 @@ function paperDetails(p) {
     <div class="detail-meta">${esc(p.authors)}</div>
     <div class="detail-meta">${esc(p.venue)} · ${esc(p.publication)}</div>
     <div class="detail-meta sources">
-      <a href="${doi}" target="_blank" rel="noopener noreferrer">${localise('Publisher · DOI', '出版页 · DOI')} ${p.doi} ${icon('external')}</a>
-      ${p.pdf ? `<a href="${p.pdf}" target="_blank" rel="noopener noreferrer">${localise('Read PDF', '阅读 PDF')} ${icon('external')}</a>` : ''}
+      <a href="${doi}" target="_blank" rel="noopener noreferrer">${localise('DOI', '出版页 · DOI')} ${p.doi} ${icon('external')}</a>
+      ${p.pdf ? `<a href="${p.pdf}" target="_blank" rel="noopener noreferrer">${localise('Open PDF', '阅读 PDF')} ${icon('external')}</a>` : ''}
     </div>
     <div class="tags">${badge(p.status)}${tags(p)}${projectTag(p.project_id)}</div>
     <section class="research-brief">
-      <div class="brief-heading"><div><span class="brief-eyebrow">RESEARCH CHEAT SHEET</span>
-        <h3>${localise('The paper in four parts', '四句话研究小抄')}<span class="brief-local">${localise('Sample', '示例')}</span></h3></div></div>
+      <div class="brief-heading"><div><span class="brief-eyebrow">${localise('READING NOTES', 'RESEARCH CHEAT SHEET')}</span>
+        <h3>${localise('Query overview', '四句话研究小抄')}<span class="brief-local">${localise('Sample', '示例')}</span></h3></div></div>
       <div class="brief-lines">${p.brief
         .map(
           (line, i) => `<div class="brief-line">
@@ -471,15 +475,19 @@ function paperDetails(p) {
 function details(kind, item) {
   if (kind === 'papers') return paperDetails(item);
   const meta =
-    kind === 'logs' ? logBadge(item.category) + esc(item.date) : item.status ? badge(item.status) : '';
+    kind === 'logs'
+      ? logBadge(item.category) + esc(displayDate(item.date))
+      : item.status
+        ? badge(item.status)
+        : '';
   let body = `<div class="tags">${meta}${projectTag(item.project_id)}${tags(item)}</div>
     <h3 class="detail-title">${esc(item.title)}</h3>`;
   const fields = {
     projects: { goal: localise('Research goal', '研究目标') },
     ideas: {
       problem: localise('Research question', '研究问题'),
-      related_work: localise('Related work', '相关工作'),
-      approach: localise('Initial approach', '初步想法'),
+      related_work: localise('Background', '相关工作'),
+      approach: localise('Proposed method', '初步想法'),
       next_step: localise('Next step', '下一步'),
     },
     knowledge: { content: localise('Note', '知识笔记') },
@@ -494,12 +502,11 @@ function details(kind, item) {
   }
   if (kind === 'projects') {
     const inProject = (key) => state[key].filter((row) => row.project_id === item.id);
-    body +=
-      progressHTML(item) + section(localise('Project tasks', '项目任务'), taskList(inProject('tasks')));
+    body += progressHTML(item) + section(localise('Project tasks', '项目任务'), taskList(inProject('tasks')));
     body += related('papers', projectPapers(item.id));
     body += related('ideas', inProject('ideas'), localise('Linked ideas', '关联 Idea'));
     body += related('knowledge', inProject('knowledge'));
-    body += related('logs', recent(inProject('logs')), localise('Recent progress', '最近进展'));
+    body += related('logs', recent(inProject('logs')), localise('Recent log entries', '最近进展'));
   } else {
     body += related(
       'papers',

@@ -5,6 +5,16 @@ const chinese = new URLSearchParams(location.search).get('lang') === 'zh';
 const localise = (en, zh) => (chinese ? zh : en);
 const countText = (count, one, many = one + 's') => count + ' ' + (count === 1 ? one : many);
 
+// Format display text only. Filters, chart keys and date comparisons use the original ISO dates.
+const dateFormat = new Intl.DateTimeFormat('en-AU', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+const displayDate = (date) => (chinese || !date ? date : dateFormat.format(new Date(date)));
+const logMonth = (date) => (chinese ? date.slice(0, 7) : displayDate(date).replace(/^\d+ /, ''));
+
 document.documentElement.lang = localise('en', 'zh-CN');
 if (chinese) {
   for (const node of document.querySelectorAll('[data-zh]')) node.textContent = node.dataset.zh;
@@ -40,10 +50,10 @@ const statusNames = {
   paused: localise('On hold', '暂缓'),
   done: localise('Completed', '已完成'),
   draft: localise('Draft', '草稿'),
-  spark: localise('Inspiration', '灵感'),
+  spark: localise('Early idea', '灵感'),
   untested: localise('To test', '待验证'),
-  testing: localise('Testing', '验证中'),
-  adopted: localise('Adopted', '已采纳'),
+  testing: localise('In testing', '验证中'),
+  adopted: localise('In use', '已采纳'),
   shelved: localise('Shelved', '已搁置'),
 };
 const logTypes = {

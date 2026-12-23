@@ -6,7 +6,7 @@ const demoData = {
       title: localise('City sound map', '城市声音地图'),
       status: statusNames.active,
       goal: localise(
-        'Follow the walk from the morning market to the riverbank and record how the sounds change throughout the day. Let readers pick a street corner and hear its story from dawn to dusk.',
+        'Map how the sounds along the walk from the morning market to the river change over the day. Let readers pick a street corner and see what they’d hear there from dawn to dusk.',
         '沿着一条从早市到河堤的散步路线，记下哪些声音会随时间换班。让人点开一处街角，就能读到它从清晨到傍晚的变化。',
       ),
       due_date: '2027-01-12',
@@ -15,10 +15,10 @@ const demoData = {
     },
     {
       id: 'shade',
-      title: localise('Street corner microclimates', '街角微气候'),
+      title: localise('Shade on the walk to the library', '街角微气候'),
       status: statusNames.active,
       goal: localise(
-        'Compare two walks home from the station on a summer afternoon. How much extra shade does a half-block detour buy?',
+        'Compare two routes from the station to the library on a summer afternoon. Does a half-block detour cut the time spent in the sun?',
         '比较两条从车站回家的步行路线，看看夏日午后多绕半条街，能换来几分钟树荫。',
       ),
       due_date: '2027-01-20',
@@ -30,7 +30,7 @@ const demoData = {
       title: localise('Riverside bench diary', '长椅观察日记'),
       status: statusNames.done,
       goal: localise(
-        'Keep a record for each of the six riverside benches. Note when people sit down and how long they stay.',
+        'Record when people sit down on each of the six riverside benches and how long they stay.',
         '给河边的六张长椅做一份使用小档案，记录人们在什么时间坐下，又会停留多久。',
       ),
       due_date: '2026-12-10',
@@ -42,24 +42,24 @@ const demoData = {
   ideas: [
     {
       id: 'i1',
-      title: localise('A sound timeline for the morning market', '给早市画一条声音时间线'),
+      title: localise('The sounds of the morning market', '给早市画一条声音时间线'),
       status: statusNames.testing,
       project_id: 'sound',
       paper_ids: [],
       problem: localise(
-        'The street bustles all morning, but vendors’ calls, bike bells and roller shutters each have their own rhythm. How can the chart show at a glance when the market starts winding down?',
+        'Can you tell when the market starts winding down just by looking at a chart of stallholders’ calls, bike bells and rattling shutters?',
         '整条街一上午都很热闹，可是叫卖声、车铃和卷帘门声各有自己的时间。怎样让人一眼看出早市快散场了？',
       ),
       related_work: localise(
-        'Noise maps highlight the loudest parts of a street. To follow the market as it closes, we also need to know which sounds fill each time slot.',
+        'Noise maps show where the street is loudest. To tell when the market is closing, we also need to know which sounds we can hear at different times.',
         '常见的声级地图适合找出最吵的路段，理解散场的节奏还需要知道每个时段里有什么声音。',
       ),
       approach: localise(
-        'Draw one block per 15 minutes. Colour it by the longest-lasting sound and add small dots for short bursts such as a bike bell or a roller shutter.',
+        'Draw a block for each 15-minute interval. Use the background colour to show which sound lasted longest. Mark brief sounds, such as a bike bell, with dots.',
         '每十五分钟画一格，底色表示持续最久的声音，用小圆点标出突然响起的车铃或卷帘门。',
       ),
       next_step: localise(
-        'Ask two people who have never been to the market to guess from the chart when stallholders start packing up.',
+        'Show the chart to two people who have never been to the market. Ask them when they think the stallholders start packing up.',
         '请两位没去过早市的人看图，猜一猜摊主从几点开始收摊。',
       ),
       created_at: '2026-12-22',
@@ -67,24 +67,24 @@ const demoData = {
     },
     {
       id: 'i2',
-      title: localise('How much shade does a half-block detour buy?', '多绕半条街，能多走几分钟树荫？'),
+      title: localise('Is the detour past the bakery shadier?', '多绕半条街，能多走几分钟树荫？'),
       status: statusNames.untested,
       project_id: 'shade',
       paper_ids: [],
       problem: localise(
-        'The shortest walk from the station to the library crosses two busy intersections. Going past the bakery adds three minutes but may cut the time in direct sun.',
+        'The shortest walk from the station to the library crosses two busy intersections. The detour past the bakery adds three minutes. Could it still mean less time in the sun?',
         '车站到图书馆最近的路经过两个大路口。绕到面包店那一侧会多走三分钟，晒太阳的时间反而可能更短。',
       ),
       related_work: localise(
-        'Most route comparisons focus on distance and total travel time. Time spent in the sun waiting for the lights matters too.',
+        'Route comparisons often focus on distance and travel time. Waiting for the lights can add to the time spent in direct sun.',
         '路线对比通常只看距离和总用时，停在路口等灯时的日晒也值得记下来。',
       ),
       approach: localise(
-        'Set off at the same time of day on each route. Add walking and waiting time, then subtract the minutes spent in shade.',
+        'For each route, record how long you spend walking and waiting. Subtract the time spent in the shade from the total to get the time in direct sun.',
         '选同一个出发时刻，分别记录两条路线的步行和等待时间，再减去各自在阴影里度过的分钟数。',
       ),
       next_step: localise(
-        'Walk both routes at 2 pm and again at 4 pm to see whether the cooler route changes.',
+        'Compare the routes at 2 pm and again at 4 pm. Does the same route give us less time in the sun on both walks?',
         '在下午两点和四点各走一轮，看看更凉快的路线会不会随时间变化。',
       ),
       created_at: '2026-12-15',
@@ -101,15 +101,15 @@ const demoData = {
         '同一辆自行车经过桥洞和河堤，铃声的尾巴听起来很不一样。这会不会让人误以为桥下的车更多？',
       ),
       related_work: localise(
-        'An echo affects duration and event counts differently. One ring can last several seconds.',
+        'An echo can make a single ring audible for several seconds. Counting rings and timing them tell us different things.',
         '计次和计时对回声的反应不同，同一个声源可以只出现一次，却持续好几秒。',
       ),
       approach: localise(
-        'Mark out two stretches of equal length, one under the bridge and one outside. Count the rings and time how long the bell is audible on each stretch.',
+        'Mark out two equal stretches of the path, one under the bridge and one in the open. On each stretch, count the rings and record the total time the bell is audible.',
         '在桥洞内外各标一段等长的路线，分别统计车铃次数和能听见铃声的总时长。',
       ),
       next_step: localise(
-        'Make a two-column tally sheet. First practise telling two rings in quick succession apart from a single ring and its echo.',
+        'Make a tally sheet with columns for the number of rings and their total duration. Practise distinguishing two quick rings from a single ring followed by an echo.',
         '做一张双栏记录卡，先试着分辨相邻两次铃声和一次铃声的回声。',
       ),
       created_at: '2026-12-18',
@@ -117,24 +117,24 @@ const demoData = {
     },
     {
       id: 'i4',
-      title: localise('A timetable for each bench', '给每张长椅做一张作息表'),
+      title: localise('When do people use each bench?', '给每张长椅做一张作息表'),
       status: statusNames.adopted,
       project_id: 'bench',
       paper_ids: [],
       problem: localise(
-        'The six benches look much the same by average daily occupancy. Which ones do people prefer at different times of day?',
+        'The average number of people sitting on each bench is much the same over a full day. Does the most popular bench change with the time of day?',
         '看一整天的平均人数，六张长椅好像差不多。人们在不同时间会偏爱哪一张？',
       ),
       related_work: localise(
-        'Timed counts capture the morning and evening peaks. Continuous observation also catches brief stops.',
+        'Regular counts show the morning and evening peaks. Watching continuously also picks up brief stops between counts.',
         '分时段的占用记录可以保留早晚高峰，连续观察还能补上短暂的停留。',
       ),
       approach: localise(
-        'Give each bench a row and each half-hour a column. Use darker shades for more minutes of occupancy.',
+        'Give each bench a row and each half-hour a column. The longer a bench is occupied in that half-hour, the darker the square.',
         '每行一张长椅，每列半小时。用深浅表示这半小时里有多少分钟有人坐着。',
       ),
       next_step: localise(
-        'Put the timetables on the first page of the diary and mark when the shade reaches each seat.',
+        'Put the chart at the front of the diary and mark when the shade reaches each bench.',
         '把作息表放到观察日记首页，标出树荫移到椅面上的时间。',
       ),
       created_at: '2026-11-17',
@@ -142,7 +142,7 @@ const demoData = {
     },
     {
       id: 'i5',
-      title: localise('How does the walk sound after rain?', '雨后的散步路线听起来有什么不同？'),
+      title: localise('Which sounds linger after rain?', '雨后的散步路线听起来有什么不同？'),
       status: statusNames.draft,
       project_id: 'sound',
       paper_ids: [],
@@ -151,15 +151,15 @@ const demoData = {
         '雨停之后，屋檐滴水和轮胎压过积水的声音能持续多久？',
       ),
       related_work: localise(
-        'Match dry and wet observations by location and time of day to account for changes in traffic.',
+        'Compare wet and dry days at the same spots and times of day to reduce the effect of changes in traffic.',
         '晴天和雨天的记录还需要对齐地点和时间，才方便排除早晚车流变化的影响。',
       ),
       approach: localise(
-        'Pick three stops, one under the eaves, one in the open and one under a tree. Visit them in the same order each time and note the first three sounds at each stop.',
+        'Choose three stops along the route, one under the eaves, one in the open and one under a tree. Visit them in the same order each time and note the first three sounds you hear at each stop.',
         '先选有屋檐、露天、树下三个点，每次按相同顺序走，写下最先听见的三种声音。',
       ),
       next_step: localise(
-        'After the next shower, walk the route twice, first 10 minutes after the rain stops and again after half an hour.',
+        'Walk the route twice after the next shower. Start the first walk 10 minutes after the rain stops and the second 30 minutes after it stops.',
         '等下一次阵雨，在雨停后十分钟和半小时各走一趟。',
       ),
       created_at: '2026-12-11',
@@ -169,13 +169,13 @@ const demoData = {
   knowledge: [
     {
       id: 'k1',
-      title: localise('Count time in the sun at red lights', '把等红灯的时间也算进日晒'),
+      title: localise('Measuring sun exposure at crossings', '把等红灯的时间也算进日晒'),
       project_id: 'shade',
       paper_ids: [],
       tags: localise('Heat exposure,Walking routes,Intersections', '热暴露,步行路线,路口'),
       links: '',
       content: localise(
-        'Add the time spent walking in the sun to the time spent standing in it.\n\nA walk takes 8 minutes, including 5 minutes in shade. Waiting at an exposed crossing adds another minute. Of the 9 minutes in total, 4 are in direct sun.\n\nGive the waiting area its own column so we can see which crossing would benefit most from a shelter.',
+        'Add the time spent walking in the sun to the time spent waiting in the sun.\n\nI walked for 8 minutes, 5 of them in the shade, then waited another minute in the sun at a crossing. That’s 4 minutes in direct sun on a 9-minute trip.\n\nRecord shade at each crossing in a separate column to see where a shelter would help most.',
         '日晒时间可以分成两段记，走在阳光里的时间，加上停在阳光里的时间。\n\n例如一条路走了 8 分钟，其中 5 分钟在树荫下，又在没有遮挡的路口等了 1 分钟。全程用了 9 分钟，实际日晒是 4 分钟。\n\n在记录表里给等待区单独留一列，方便回头看哪一个路口最值得加遮阳棚。',
       ),
       created_at: '2026-12-13',
@@ -189,7 +189,7 @@ const demoData = {
       tags: localise('Soundscapes,Time intervals,Field methods', '声景,时间切片,观察方法'),
       links: '',
       content: localise(
-        'A bike bell rang five times for one second each. I logged the sound of the river once, but it lasted the full three minutes.\n\nCounts tell us what happens most often. Duration tells us which sounds stay with us as we walk. Sounds can overlap, so their combined duration may exceed the observation period.',
+        'During a three-minute walk, a bike bell rang five times for one second each. I could hear the river the whole time, so I recorded it as a single sound lasting three minutes.\n\nThe bell rang more often, but the river was audible for longer. Because the sounds overlapped, their durations add up to more than three minutes.',
         '车铃响了 5 次，每次 1 秒。河水声只记了 1 次，却贯穿了整个 3 分钟。\n\n要描述最常发生的事件，先看次数。要描述一直陪着人走的背景声，先看持续时间。两种声音可以同时出现，各自的持续时间相加可能超过总观察时间。',
       ),
       created_at: '2026-12-03',
@@ -197,13 +197,13 @@ const demoData = {
     },
     {
       id: 'k3',
-      title: localise('Timed counts can miss short stops', '定时清点容易漏掉短暂停留'),
+      title: localise('Regular counts can miss short visits', '定时清点容易漏掉短暂停留'),
       project_id: 'bench',
       paper_ids: [],
       tags: localise('Sampling,Benches,Observation bias', '抽样,长椅,观察偏差'),
       links: '',
       content: localise(
-        'Suppose we count people on the benches every 10 minutes. Someone who sits down at 10.02 am and leaves at 10.05 am slips between both counts.\n\nRecord every arrival and departure for a short period. Then simulate counts at different intervals to see how many brief stops each interval misses.',
+        'I count people on the benches at 10 am and again at 10:10 am. If someone sits down at 10:02 am and leaves at 10:05 am, I miss them both times.\n\nRecord every arrival and departure for a short period. Then simulate counts at different intervals to see how many visits each interval misses.',
         '假设每隔 10 分钟清点一次座位。一位路人在 10 点 02 分坐下，10 点 05 分离开，两次清点都看不见他。\n\n可以挑一小段时间连续记录到达和离开，再从这份记录里模拟不同间隔的清点，看看漏掉了多少次短暂停留。',
       ),
       created_at: '2026-12-06',
@@ -211,13 +211,13 @@ const demoData = {
     },
     {
       id: 'k4',
-      title: localise('Matching observations from two walks', '同一条路的两次观察怎么配对'),
+      title: localise('Comparing observations from two walks', '同一条路的两次观察怎么配对'),
       project_id: 'sound',
       paper_ids: [],
       tags: localise('Repeat sampling,Field methods,City walks', '重复采样,观察方法,城市漫步'),
       links: '',
       content: localise(
-        'Give each stop a fixed ID and record the arrival time, weather and length of stay. Match the locations first, then compare times.\n\nIf roadworks force a detour around the bridge, mark that observation as missing. Enter zero only if you visited the stop, listened and heard none of the target sound.',
+        'Give each stop a fixed ID and record the arrival time, weather and length of stay. Match observations by stop, then check how far apart the arrival times were.\n\nIf roadworks force you to skip the stop under the bridge, mark the observation as missing. Enter zero only if you stopped to listen and didn’t hear the sound you were tracking.',
         '每个观察点用固定编号，另记到达时刻、天气和停留时长。先对齐地点，再检查时间差。\n\n如果某次因为施工绕开了桥洞，就把这一格标成缺测。只有到过那里、观察过且确实没有听见目标声音，才填 0。',
       ),
       created_at: '2026-11-24',
@@ -228,7 +228,7 @@ const demoData = {
     {
       id: 'l1',
       date: '2026-12-22',
-      title: localise('A sound timeline for the morning market', '给早市画一条声音时间线'),
+      title: localise('The sounds of the morning market', '给早市画一条声音时间线'),
       category: logTypes.idea,
       project_id: 'sound',
       idea_id: 'i1',
@@ -237,11 +237,11 @@ const demoData = {
       tags: localise('Morning market,Soundscapes', '早市,声景'),
       links: '',
       content: localise(
-        'I spent half an hour at the east entrance to the market. After the first shutter rattled down, the calls of the vendors gradually gave way to the sound of trolleys. I’d like to draw a timeline of that change.',
+        'I spent half an hour at the east entrance to the market. As the first shutter rattled down, the stallholders’ calls gradually gave way to the sound of trolleys. I’d like to plot that change on a timeline.',
         '今天在早市东门站了半小时。第一阵卷帘门响过，叫卖声就渐渐让位给了推车声。想把这段变化画成一条时间线。',
       ),
       blockers: localise(
-        'A shutter rattles for only a moment. It can disappear in a 15-minute summary.',
+        'A shutter rattles for only a moment, so it’s easy to miss in a 15-minute summary.',
         '卷帘门响得很短，按整刻钟统计时容易看不见。',
       ),
       next_step: localise(
@@ -263,7 +263,7 @@ const demoData = {
       tags: localise('Walking routes', '步行路线'),
       links: '',
       content: localise(
-        'I tried both routes at 2 pm. The direct walk took 9 minutes, with 4 in the sun. The bakery route took 12 minutes, with only 2 in the sun.',
+        'I tried both routes around 2 pm. The direct route took 9 minutes, 4 of them in the sun. The detour past the bakery took 12 minutes, but I spent just 2 in the sun.',
         '下午两点各走了一次。直走用了 9 分钟，晒了 4 分钟。绕面包店用了 12 分钟，只有 2 分钟在太阳底下。',
       ),
       blockers: localise(
@@ -271,7 +271,7 @@ const demoData = {
         '两趟的红灯等待时间差得有点多。',
       ),
       next_step: localise(
-        'Walk both routes again tomorrow in reverse order.',
+        'Walk both routes again tomorrow, starting with the one I tried second today.',
         '明天交换两条路的先后顺序，再走一轮。',
       ),
       created_at: '2026-12-21',
@@ -280,7 +280,7 @@ const demoData = {
     {
       id: 'l3',
       date: '2026-12-19',
-      title: localise('Drawing background sounds and brief sounds separately', '把背景声和短声分开画'),
+      title: localise('How to show a bike bell against the sound of the river', '把背景声和短声分开画'),
       category: logTypes.discussion,
       project_id: 'sound',
       idea_id: null,
@@ -289,12 +289,12 @@ const demoData = {
       tags: localise('Visualisation', '可视化'),
       links: '',
       content: localise(
-        'Everyone took the biggest bell icon to mean the loudest sound. We decided to keep the icons the same size and use continuous bands of colour for background sounds.',
+        'Everyone assumed the biggest bell icon meant the loudest ring. We decided to make all the icons the same size and show background sounds as continuous bands of colour.',
         '试读时，大家都把最大的一枚车铃图标当成了最响的声音。决定让图标保持同样大小，背景声用连续色带表示。',
       ),
       blockers: '',
       next_step: localise(
-        'Try the riverbank section first and check that the symbols are clear in black and white.',
+        'Try this on the riverbank stretch and check that the symbols are easy to tell apart in black and white.',
         '先用河堤这一段试画，检查黑白打印时能不能分辨。',
       ),
       created_at: '2026-12-19',
@@ -312,12 +312,12 @@ const demoData = {
       tags: localise('Under the bridge,Echoes', '桥洞,回声'),
       links: '',
       content: localise(
-        'A bike came out from under the bridge and I could still hear its bell behind me. On my next river walk I’ll count the rings and time how long I can hear them.',
+        'I could still hear a bike bell behind me after the cyclist had ridden out from under the bridge. Next time I’ll count the rings and time how long I can hear them.',
         '一辆车驶出桥洞后，铃声还在身后响。下次沿河散步时，想把车铃出现的次数和持续的秒数分开记。',
       ),
       blockers: '',
       next_step: localise(
-        'Choose one listening spot under the bridge and one outside.',
+        'Pick two listening spots, one under the bridge and one in the open.',
         '在桥洞里外各选一个听音点。',
       ),
       created_at: '2026-12-18',
@@ -326,7 +326,7 @@ const demoData = {
     {
       id: 'l5',
       date: '2026-12-13',
-      title: localise('Count time in the sun at red lights', '把等红灯的时间也算进日晒'),
+      title: localise('Measuring sun exposure at crossings', '把等红灯的时间也算进日晒'),
       category: logTypes.note,
       project_id: 'shade',
       idea_id: null,
@@ -335,7 +335,7 @@ const demoData = {
       tags: localise('Heat exposure,Intersections', '热暴露,路口'),
       links: '',
       content: localise(
-        'I waited almost a minute at the intersection by the station, right in the sun. From now on I’ll record sun exposure separately for walking and waiting.',
+        'I spent almost a minute in the sun waiting for the lights near the station. From now on I’ll record time in the sun separately for walking and waiting.',
         '在车站路口等了将近一分钟，正好站在阳光里。以后把在路上走的和停下来等的日晒时间分开记。',
       ),
       blockers: '',
@@ -349,7 +349,7 @@ const demoData = {
     {
       id: 'l6',
       date: '2026-12-09',
-      title: localise('All six bench profiles are ready', '六张长椅的小档案完成了'),
+      title: localise('Finished the profiles for all six benches', '六张长椅的小档案完成了'),
       category: logTypes.progress,
       project_id: 'bench',
       idea_id: null,
@@ -358,11 +358,11 @@ const demoData = {
       tags: localise('Benches,Field notes', '长椅,观察笔记'),
       links: '',
       content: localise(
-        'With all six timetables side by side, I could finally see what stood out about bench three. As soon as the afternoon shade reached the seat, more people stopped to sit.',
+        'Comparing all six benches side by side, I finally saw what stood out about bench three. As soon as the afternoon shade reached the seat, more people stopped to sit.',
         '把六张作息表排在一起后，终于看出三号长椅的特别之处。下午树荫一盖过椅面，停下来的人就多了。',
       ),
       blockers: localise(
-        'We only observed sunny days, so the findings apply to sunny days for now.',
+        'We’ve only observed the benches on sunny days. We still don’t know whether the pattern holds in other weather.',
         '这一轮只观察了晴天，结论先限定在晴天。',
       ),
       next_step: '',
@@ -372,7 +372,7 @@ const demoData = {
     {
       id: 'l7',
       date: '2026-12-06',
-      title: localise('Timed counts can miss short stops', '定时清点容易漏掉短暂停留'),
+      title: localise('Regular counts can miss short visits', '定时清点容易漏掉短暂停留'),
       category: logTypes.note,
       project_id: 'bench',
       idea_id: null,
@@ -381,18 +381,21 @@ const demoData = {
       tags: localise('Sampling', '抽样'),
       links: '',
       content: localise(
-        'I watched continuously for half an hour. Two short rests fell between the scheduled counts. The summary needs to mention the sampling interval.',
+        'I watched the benches for half an hour and spotted two short visits between the scheduled counts. I’ll include the sampling interval in the summary.',
         '试着连续观察了半小时，有两次短暂的休息刚好都落在两次清点之间。汇总时要注明观察间隔。',
       ),
       blockers: '',
-      next_step: localise('Add a note on sampling below the timetable.', '在作息表下方补上采样说明。'),
+      next_step: localise(
+        'Add a note below the chart explaining how often we counted visitors.',
+        '在作息表下方补上采样说明。',
+      ),
       created_at: '2026-12-06',
       updated_at: '2026-12-06',
     },
     {
       id: 'l8',
       date: '2026-11-30',
-      title: localise('The sound walk starts at the east entrance', '听音路线从早市东门出发'),
+      title: localise('The listening walk starts at the market’s east entrance', '听音路线从早市东门出发'),
       category: logTypes.discussion,
       project_id: 'sound',
       idea_id: null,
@@ -415,7 +418,7 @@ const demoData = {
     {
       id: 'l9',
       date: '2026-11-17',
-      title: localise('A timetable for each bench', '给每张长椅做一张作息表'),
+      title: localise('When do people use each bench?', '给每张长椅做一张作息表'),
       category: logTypes.idea,
       project_id: 'bench',
       idea_id: 'i4',
@@ -424,7 +427,7 @@ const demoData = {
       tags: localise('Benches,Visualisation', '长椅,可视化'),
       links: '',
       content: localise(
-        'I drew one row for each of the six benches and shaded a square every half-hour. Now it’s easy to see which benches are popular in the morning and which fill up in the afternoon.',
+        'I drew a row for each bench and shaded one square per half-hour. Now I can see which benches people use in the morning and which get busier in the afternoon.',
         '把六张长椅画成六行，每半小时涂一个格子。这样就能直接比较哪张椅子上午有人坐，哪张要等到下午才热闹。',
       ),
       blockers: '',
@@ -437,7 +440,7 @@ const demoData = {
     {
       id: 't1',
       title: localise(
-        'Mark the eight listening stops from the market to the riverbank',
+        'Mark the eight listening spots between the market and the river',
         '标出早市到河堤的八个听音点',
       ),
       project_id: 'sound',
@@ -457,7 +460,10 @@ const demoData = {
     },
     {
       id: 't3',
-      title: localise('Plot the sounds before and after the market closes', '画出早市散场前后的声音时间线'),
+      title: localise(
+        'Plot a timeline of sounds before and after the market closes',
+        '画出早市散场前后的声音时间线',
+      ),
       project_id: 'sound',
       done: false,
       due_date: '2026-12-24',
@@ -466,7 +472,7 @@ const demoData = {
     },
     {
       id: 't4',
-      title: localise('Ask two readers to try the sound map', '请两位读者试读声音地图'),
+      title: localise('Ask two readers to test the sound map', '请两位读者试读声音地图'),
       project_id: 'sound',
       done: false,
       due_date: '2027-01-06',
@@ -485,7 +491,7 @@ const demoData = {
     {
       id: 't6',
       title: localise(
-        'Reverse the route order and measure afternoon sun exposure again',
+        'Repeat the afternoon measurements, walking the routes in the opposite order',
         '交换路线顺序，复测午后日晒时间',
       ),
       project_id: 'shade',
@@ -506,7 +512,7 @@ const demoData = {
     {
       id: 't8',
       title: localise(
-        'Record the orientation and shade of all six benches',
+        'Record which way each bench faces and when it’s in the shade',
         '记录六张长椅的朝向和遮阴条件',
       ),
       project_id: 'bench',
@@ -517,7 +523,7 @@ const demoData = {
     },
     {
       id: 't9',
-      title: localise('Add half an hour of continuous observation', '补做半小时连续观察'),
+      title: localise('Watch the benches continuously for another half-hour', '补做半小时连续观察'),
       project_id: 'bench',
       done: true,
       due_date: '2026-12-07',
@@ -526,7 +532,7 @@ const demoData = {
     },
     {
       id: 't10',
-      title: localise('Organise the bench timetables and observation notes', '整理长椅作息表和观察说明'),
+      title: localise('Compile the bench charts and field notes', '整理长椅作息表和观察说明'),
       project_id: 'bench',
       done: true,
       due_date: '2026-12-10',
@@ -546,13 +552,13 @@ demoData.papers = [
     venue: 'SIGMOD 2024',
     publication: 'Proc. ACM Manag. Data 2(3), Article 157',
     doi: '10.1145/3654960',
-    tags: localise('Temporal Graphs,Connectivity,Graph indexing', 'Temporal Graphs,Connectivity,连通性'),
+    tags: localise('Temporal graphs,Connectivity,Graph indexing', 'Temporal Graphs,Connectivity,连通性'),
     status: statusNames.read,
     read_date: '2026-12-20',
     updated_at: '2026-12-20',
     brief: [
       localise(
-        'How can we efficiently test connectivity over arbitrary time windows as new edges arrive?',
+        'As new edges arrive, how can we quickly test whether two vertices are connected within any given time window?',
         '把一段时间里出现过的边放在一起，两个指定顶点之间有没有一条路径？',
       ),
       localise(
@@ -564,7 +570,7 @@ demoData.papers = [
         '返回是或否。路径上的边只要在窗口内出现过就可以，时间戳不必沿路径递增。',
       ),
       localise(
-        'The query uses the OEC-Forest for end time e. Starting at u and v, it follows parent links with timestamps of at least s. The vertices are connected if and only if the two searches meet.',
+        'Use the OEC-Forest for the end time e. From u and v, follow parent links whose timestamps are at least s. The query returns true if and only if the two searches meet.',
         '用森林索引保存连通信息。查询时在森林上判断两点能否相连，新边到达时通过调整森林结构更新索引。',
       ),
     ],
@@ -582,17 +588,17 @@ demoData.papers = [
     publication: 'PVLDB 14(11), 2033–2045',
     doi: '10.14778/3476249.3476260',
     pdf: 'https://www.vldb.org/pvldb/vol14/p2033-wen.pdf',
-    tags: localise('Temporal Graphs,k-core,Core decomposition', 'Temporal Graphs,k-core,核分解'),
+    tags: localise('Temporal graphs,k-core,Core decomposition', 'Temporal Graphs,k-core,核分解'),
     status: statusNames.reading,
     read_date: '',
     updated_at: '2026-12-17',
     brief: [
       localise(
-        'Which vertices belong to a k-core in the graph projected onto a given time window?',
+        'Which vertices belong to a k-core in the projection of a temporal graph onto a given time window?',
         '在指定时间段里，哪些顶点能组成一个群体，让每个成员在群体内都至少有 k 个邻居？',
       ),
       localise(
-        'An undirected temporal graph G, a time window [s, e], and a positive integer k. The projection includes one edge per vertex pair that interacts in [s, e].',
+        'An undirected temporal graph G, a time window [s, e] and a positive integer k. In the projection, each pair of vertices that interacts during the window contributes a single edge.',
         '无向时态图、时间窗口 [s, e] 和正整数 k。将窗口内同一对顶点之间的多次交互合并为一条边。',
       ),
       localise(
@@ -600,7 +606,7 @@ demoData.papers = [
         '返回窗口投影图中所有的 k-core，即内部最小度数至少为 k 的极大连通子图。',
       ),
       localise(
-        'For a fixed start time s and threshold k, the PHC-Index records when each vertex first belongs to a k-core. PHC-Query uses binary search to find this time for each vertex and returns those whose times are at most e.',
+        'For a given start time s and threshold k, the PHC-Index stores the earliest end time at which each vertex belongs to a k-core. PHC-Query uses binary search to look up these end times and returns the vertices whose end times are at most e.',
         'PHC-Index 按顶点和 k 记录关键窗口。给定起点，索引保存顶点进入 k-core 所需的最早终点，再压缩重复信息。查询时二分查找对应的窗口，判断顶点是否满足条件。',
       ),
     ],
@@ -616,7 +622,7 @@ demoData.projects.unshift({
   title: localise('Weekend footbridges', '周末的步行桥'),
   status: statusNames.active,
   goal: localise(
-    'On a fictional map of the river, draw islands as vertices and the footbridges open over the weekend as edges. Which islands are connected, and where is there a second route?',
+    'Represent islands as vertices and footbridges open at any point over the weekend as edges. Which islands are connected on this map? Which pairs have an alternative route?',
     '在一张虚构的河岸地图上，把小岛画成点，把周末开放的步行桥画成边。看看几座岛能连在一起，哪些岛之间还有备用路线。',
   ),
   due_date: '2027-01-16',
@@ -625,24 +631,24 @@ demoData.projects.unshift({
 });
 demoData.ideas.unshift({
   id: 'islands',
-  title: localise('Saturday and Sunday on one map', '把周六和周日的桥画在一起'),
+  title: localise('Combining Saturday’s and Sunday’s bridge maps', '把周六和周日的桥画在一起'),
   status: statusNames.untested,
   project_id: 'bridges',
   paper_ids: ['historical-connectivity', 'historical-k-cores'],
   problem: localise(
-    'One bridge opens on Saturday and another on Sunday. Are the islands at opposite ends connected on the combined weekend map?',
+    'The bridge from A to B opens only on Sunday. The bridge from B to C opens only on Saturday. Are A and C connected on the combined weekend map?',
     '周六开放一座桥，周日再开放另一座。周末的合并地图上，两端的小岛连起来了吗？',
   ),
   related_work: localise(
-    'Historical connectivity asks whether a path connects two vertices. Historical k-cores identify groups of islands in which each island has at least k neighbours within the group.',
+    'A historical connectivity query tests whether two islands are connected on the combined map. A historical k-core query returns the islands that belong to a k-core, where each has at least k neighbours within that core.',
     'Historical Connectivity 看两点之间是否有路，Historical K-Cores 看哪些岛在同一组里各有至少 k 个邻居。',
   ),
   approach: localise(
-    'Draw a map for each day, then overlay the two. Use solid lines for routes that form cycles and mark islands with only one bridge.',
+    'Draw one map for each day and overlay them. Use solid lines for bridges that lie on a cycle. Mark any island served by just one bridge.',
     '先画两张单日地图，再把它们叠起来。用实线标出成环的路线，给只有一座桥的岛加上标记。',
   ),
   next_step: localise(
-    'Draw a set of small maps to compare each day with the full weekend.',
+    'Show the daily maps alongside the weekend map so readers can compare the connections.',
     '画一组小图，比较单日和整个周末的结果。',
   ),
   created_at: '2026-12-19',
@@ -650,12 +656,12 @@ demoData.ideas.unshift({
 });
 demoData.knowledge.unshift({
   id: 'projection',
-  title: localise('Projecting a time window onto a graph', '时间窗口的投影图'),
+  title: localise('Projecting a temporal graph onto a time window', '时间窗口的投影图'),
   project_id: 'bridges',
   paper_ids: ['historical-connectivity', 'historical-k-cores'],
   tags: localise('Temporal graphs,Time windows,Graph projection', '时态图,时间窗口,投影图'),
   content: localise(
-    'Choose a time window and draw every edge that appears in it on a single graph. Draw just one edge for each pair of vertices.\n\nSuppose A–B and B–C open on Saturday, while B–C and C–A open on Sunday. The weekend projection contains a triangle even though the three bridges are never all open on the same day.',
+    'Combine all the edges that occur during the window into one graph. Draw one edge per pair of vertices, even if the pair interacts several times.\n\nSuppose A–B and B–C are open on Saturday, and B–C and C–A are open on Sunday. The weekend projection contains a triangle, even though the three bridges are never all open on the same day.',
     '选定一个时间窗口，把这段时间出现过的边都画在一张图上。相同的点对只画一条边。\n\n例如周六 A–B 和 B–C 开放，周日 B–C 和 C–A 开放。周末的投影图里有一个三角形，尽管两天中没有哪一天三条边同时出现。',
   ),
   created_at: '2026-12-20',
@@ -664,19 +670,19 @@ demoData.knowledge.unshift({
 demoData.logs.splice(1, 0, {
   id: 'weekend',
   date: '2026-12-21',
-  title: localise('Can you use a connected map to plan a walk?', '连通的地图能直接用来导航吗？'),
+  title: localise('Can we walk every path on the weekend map?', '连通的地图能直接用来导航吗？'),
   category: logTypes.discussion,
   project_id: 'bridges',
   idea_id: 'islands',
   paper_ids: ['historical-connectivity'],
   tags: localise('Connectivity,Temporal graphs', '连通性,时态图'),
   content: localise(
-    'If the first bridge only opens on Sunday and the second only on Saturday, both appear in the weekend projection. You still can’t cross them in that order over the weekend.',
+    'The map shows a path from A to C via B. But A–B opens only on Sunday and B–C only on Saturday. By the time we reach B from A, the second bridge has closed for the weekend.',
     '如果第一座桥周日才开，第二座桥只在周六开，那么两座桥都在周末的投影图里，却没有办法按这个顺序走过去。',
   ),
   blockers: '',
   next_step: localise(
-    'Draw a timeline beside the map and mark each bridge’s opening days.',
+    'Draw a timeline beside the map showing when each bridge is open.',
     '在地图旁边画一条时间轴，标出每座桥的开放日。',
   ),
   created_at: '2026-12-21',
@@ -693,7 +699,7 @@ demoData.tasks.push(
   {
     id: 'hours',
     project_id: 'bridges',
-    title: localise('Mark the days each bridge opens', '标出每座桥的开放日'),
+    title: localise('Mark the days each bridge is open', '标出每座桥的开放日'),
     done: false,
     due_date: '2026-12-23',
   },

@@ -47,13 +47,14 @@ const paths = {
 }
 const icon = name => '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="'+(paths[name] || paths.其他)+'"/></svg>'
 const esc = v => String(v??'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const englishLabel = label => zh ? '' : ` aria-label="${esc(label)}"`
 const pad = n => String(n).padStart(2,'0')
 const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December']
 const monthName = d => monthNames[Number(d.slice(5,7))-1]
 const shortMonth = d => monthName(d).slice(0,3)
 const monthStr = m => zh ? m.slice(0,4)+'年'+Number(m.slice(5,7))+'月' : monthName(m)+' '+m.slice(0,4)
 const dayLabel = d => zh ? Number(d.slice(5,7))+'月'+Number(d.slice(8))+'日' : Number(d.slice(8))+' '+shortMonth(d)
-const entryCount = n => zh ? n+' 笔' : n+(n===1?' entry':' entries')
+const entryCount = n => zh ? n+' 笔' : n+(n===1?' transaction':' transactions')
 const categoryCount = n => zh ? n+' 类' : n+(n===1?' category':' categories')
 const sign = c => c==='AUD'?'A$':'¥'
 const number = cents => (Math.abs(cents)/100).toLocaleString('en-AU',{minimumFractionDigits:2, maximumFractionDigits:2})
@@ -76,8 +77,9 @@ function spanLabel(start,year=false){
  const end=move(start,13)
  const cross=start.slice(0,4)!==end.slice(0,4)
  if(!zh) {
-  const first = start.slice(0,7)===end.slice(0,7) ? Number(start.slice(8)) : dayLabel(start)
-  return first+(cross?' '+start.slice(0,4):'')+'–'+dayLabel(end)+(cross||year?' '+end.slice(0,4):'')
+  const sameMonth = start.slice(0,7)===end.slice(0,7)
+  const first = sameMonth ? Number(start.slice(8)) : dayLabel(start)
+  return first+(cross?' '+start.slice(0,4):'')+(sameMonth?'–':' – ')+dayLabel(end)+(cross||year?' '+end.slice(0,4):'')
  }
  const label=(d,showYear)=>(showYear?d.slice(0,4)+'年':'')+Number(d.slice(5,7))+'月'+Number(d.slice(8))+'日'
  return label(start,cross||year)+' – '+label(end,cross)
@@ -89,9 +91,9 @@ function shortSpan(start){
 }
 
 const categoryLabels = {
- 餐饮:'Dining', 超市:'Groceries', 水果:'Fruit', 房租:'Rent', 药妆店:'Pharmacy',
- 咖啡奶茶:'Cafés', 交通:'Transport', 日用:'Household', 娱乐:'Leisure', 学习:'Study',
- 其他:'Other', 工资:'Salary', 转入:'Transfers in'
+ 餐饮:'Eating out', 超市:'Groceries', 水果:'Fruit', 房租:'Rent', 药妆店:'Pharmacy',
+ 咖啡奶茶:'Coffee & tea', 交通:'Transport', 日用:'Household', 娱乐:'Leisure', 学习:'Study',
+ 其他:'Other', 工资:'Salary', 转入:'Incoming transfers'
 }
 const categoryName = key => zh ? key : categoryLabels[key]
 const byCategory = source => Object.entries(source).map(([k,v])=>[categoryName(k), v])
@@ -228,24 +230,24 @@ function groupExpenses(rows){
  return {data,total}
 }
 function spendingChart(rows,currency,periodLabel, recent=""){
- if(!rows.length)return `<section class="panel stats-empty"><div class="panel-title"><h2>${icon('pie')}${t('Spending by category','日常支出分类')}</h2></div><div class="center">${zh?'还没有'+(currency==='AUD'?'澳元':'人民币')+'日常支出':'No everyday spending in '+currency+' yet.'}</div></section>`
+ if(!rows.length)return `<section class="panel stats-empty"><div class="panel-title"><h2>${icon('pie')}${t('Variable spending by category','日常支出分类')}</h2></div><div class="center">${zh?'还没有'+(currency==='AUD'?'澳元':'人民币')+'日常支出':'No variable expenses in '+currency+' for this period.'}</div></section>`
  const {data,total}=groupExpenses(rows)
  const fmt=n=>money(n,currency)
- const legend=data.map((g,i)=>`<button class="slice chart-row" style="--swatch:${g.color}" data-do="drill" data-piece="${i}" data-val="${esc(g.key)}" data-field="category" data-amount="${fmt(g.amount)}" data-detail="${entryCount(g.count)} · ${esc(pct(g.share))}">
+ const legend=data.map((g,i)=>`<button class="slice chart-row" style="--swatch:${g.color}" data-do="drill"${englishLabel(`${g.key}, ${entryCount(g.count)}, ${fmt(g.amount)}, ${pct(g.share)} of variable spending. View transactions`)} data-piece="${i}" data-val="${esc(g.key)}" data-field="category" data-amount="${fmt(g.amount)}" data-detail="${entryCount(g.count)} · ${esc(pct(g.share))}">
    <span class="slice-label"><i></i>${picture(g.key)}<span>${esc(g.key)}</span></span>
-   <span class="row-count">${zh?entryCount(g.count):g.count+'<span class="sr-only">'+(g.count===1?' entry':' entries')+'</span>'}</span>
+   <span class="row-count">${zh?entryCount(g.count):g.count}</span>
    <span class="bar"><span class="fill" style="width:${g.share*100}%"></span></span>
    <span class="pct">${esc(pct(g.share))}</span><b>${fmt(g.amount)}</b>
   </button>`).join('')
  return `<div class="columns stats-grid ${recent?"overview":""}">${recent}
-  <section class="panel chart-list"><div class="panel-title"><h2>${icon('list')}${t('Spending by category','日常支出分类')}</h2><span class="chart-period">${categoryCount(data.length)} · ${entryCount(rows.length)}</span></div>
+  <section class="panel chart-list"><div class="panel-title"><h2>${icon('list')}${t('Variable spending by category','日常支出分类')}</h2><span class="chart-period">${categoryCount(data.length)} · ${entryCount(rows.length)}</span></div>
    <div class="breakdown">${legend}</div>
   </section>
-  <section class="panel pie-card"><div class="panel-title"><h2>${icon('pie')}${t('Spending split','日常支出占比')}</h2><span class="chart-period">${periodLabel}</span></div>
+  <section class="panel pie-card"><div class="panel-title"><h2>${icon('pie')}${t('Spending breakdown','日常支出占比')}</h2><span class="chart-period">${periodLabel}</span></div>
    <div class="ring-wrap">
     <svg viewBox="0 0 340 340" class="spending-ring" aria-hidden="true">${data.map((g,i)=>sector(g,i,data.length===1)).join('')}</svg>
     <div class="ring-center" data-amount="${fmt(total)}" data-detail="${entryCount(rows.length)}">
-     <span>${t('Everyday spending','日常支出')}</span><strong class="${sizeClass(fmt(total))}">${fmt(total)}</strong><small>${entryCount(rows.length)}</small>
+     <span>${t('Excludes fixed costs','日常支出')}</span><strong class="${sizeClass(fmt(total))}">${fmt(total)}</strong><small>${entryCount(rows.length)}</small>
     </div>
    </div>
   </section>
@@ -261,7 +263,7 @@ function bindSpendingChart(main){
   for(const el of grid.querySelectorAll('[data-piece]'))el.classList.toggle('lit',el.dataset.piece===id)
   const center=grid.querySelector('.ring-center')
   const info=item?grid.querySelector(`.chart-row[data-piece="${id}"]`).dataset:center.dataset
-  center.querySelector('span').textContent=info.val||t('Everyday spending','日常支出')
+  center.querySelector('span').textContent=info.val||t('Excludes fixed costs','日常支出')
   const value=center.querySelector('strong')
   value.className=sizeClass(info.amount)
   value.textContent=info.amount
@@ -282,29 +284,29 @@ const months = Array.from({length:6}, (_, i) => '2025-'+pad(i+1))
 const cycles = Array.from({length:12}, (_, i) => move('2025-06-17', (i-11)*14))
 const samples = [
   [1, t('Windchime Market','风铃超市'), '超市', 6325, 15680],
-  [2, t('Bluebridge Bus','蓝桥巴士'), '交通', 465, 360],
+  [2, t('Bluebridge Buses','蓝桥巴士'), '交通', 465, 360],
   [4, t('Sea Salt Books','海盐书社'), '学习', 2210, 6890],
   [5, t('Camellia Pharmacy','山茶小铺'), '药妆店', 4450, 12860],
   [7, t('Almond Café','杏仁咖啡'), '咖啡奶茶', 620, 2350],
-  [8, t('Illustration fee','插画约稿'), '转入', 28500, 68000, 'income'],
+  [8, t('Illustration commission','插画约稿'), '转入', 28500, 68000, 'income'],
   [9, t('Butter Bistro','奶油小馆'), '餐饮', 3250, 9570],
-  [11, t('Sunny Fruit Stand','晴天果摊'), '水果', 1590, 4750],
+  [11, t('Sunny Fruit Stall','晴天果摊'), '水果', 1590, 4750],
   [12, t('Bubble Film Club','泡泡影社'), '娱乐', 2490, 5580],
-  [13, t('Bluebridge Bus','蓝桥巴士'), '交通', 565, 480],
+  [13, t('Bluebridge Buses','蓝桥巴士'), '交通', 565, 480],
   [14, t('Meadow Market','田野鲜市'), '超市', 4180, 12700],
   [15, t('Island Bakery','小岛面包房'), '餐饮', 1660, 3500],
   [16, t('Berry Market','莓果集市'), '水果', 1260, 3180],
   [17, t('Hazel Tea Room','榛子茶室'), '咖啡奶茶', 690, 2150],
-  [18, t('Monthly pay','月薪'), '工资', 324000, 912000, 'income', true],
-  [19, t('Flat rent','公寓租金'), '房租', 128000, 326000, 'expense', true],
-  [20, t('Paper Boat Supplies','纸船文具'), '学习', 1870, 5360],
+  [18, t('Monthly salary','月薪'), '工资', 324000, 912000, 'income', true],
+  [19, t('Apartment rent','公寓租金'), '房租', 128000, 326000, 'expense', true],
+  [20, t('Paper Boat Stationery','纸船文具'), '学习', 1870, 5360],
   [21, t('Citrus Home','橘子百货'), '日用', 2860, 8630],
   [22, t('Quay Light Rail','渡口轻轨'), '交通', 735, 550],
-  [23, t('Postcard design fee','明信片稿费'), '转入', 17400, 49000, 'income'],
+  [23, t('Postcard design','明信片稿费'), '转入', 17400, 49000, 'income'],
   [24, t('Starlight Cinema','星屿影院'), '娱乐', 2140, 4650],
   [25, t('Spruce Pharmacy','云杉药妆'), '药妆店', 5280, 15480],
   [26, t('Lime Kitchen','青柠餐厅'), '餐饮', 3970, 11660],
-  [27, t('Sunset Fruit','日落果铺'), '水果', 1480, 4320],
+  [27, t('Sunset Fruit Market','日落果铺'), '水果', 1480, 4320],
   [28, t('Lilybell Market','铃兰超市'), '超市', 7260, 23680],
   [29, t('Little Bear Café','小熊咖啡'), '咖啡奶茶', 730, 2280],
   [30, t('Pine Nut Kitchen','松子厨房'), '餐饮', 2650, 7230]
@@ -322,7 +324,7 @@ const pages = {home:['home',t('Overview','收支概览')], records:['list',t('Tr
 const main = $('#main')
 const view = {currency:'AUD', twoWeeks:false, index:months.length-1, hideFixed:false, category:'', type:''}
 const periods = () => view.twoWeeks ? cycles : months
-const label = period => view.twoWeeks ? spanLabel(period) : monthStr(period)
+const label = period => view.twoWeeks ? spanLabel(period,!zh) : monthStr(period)
 const fmt = amount => money(amount,view.currency)
 function entries(period) {
   const all = examples[view.currency]
@@ -332,22 +334,23 @@ const daily = rows => rows.filter(item=>!item.fixed)
 function toolbar(){
   const {currency,twoWeeks,index,hideFixed} = view
   const items=periods()
-  const segment=(name,title,active)=>`<button data-do="${name}" aria-pressed="${active}">${title}</button>`
+  const fixedHelp='Hide fixed income and expenses from transactions and totals. Charts always exclude them.'
+  const segment=(name,title,active,description)=>`<button data-do="${name}"${description?englishLabel(description):''} aria-pressed="${active}">${title}</button>`
   return `<div class="toolbar period-tools ${twoWeeks?'cycle-tools':''}">
-    <div role="group" class="currency-switch stats-range" aria-label="${t('Period length','时间范围')}">
+    <div role="group" class="currency-switch stats-range" aria-label="${t('Group transactions by month or fortnight','时间范围')}">
       ${segment('monthlyStats',t('Monthly','按月'),!twoWeeks)}${segment('fortnight',t('Fortnightly','按两周'),twoWeeks)}
     </div>
     <div class="period">
-      <button class="icon-button" data-do="prev" aria-label="${t('Previous period','上一期')}" ${index===0?'disabled':''}>${icon('prev')}</button>
+      <button class="icon-button" data-do="prev" aria-label="${t(twoWeeks?'Previous fortnight':'Previous month','上一期')}" ${index===0?'disabled':''}>${icon('prev')}</button>
       <label class="date-title">${label(items[index])}${icon('calendar')}
-        <select id="period" aria-label="${t('Select period','选择日期')}">${items.map((s,i)=>`<option value="${i}" ${i===index?'selected':''}>${label(s)}</option>`).join('')}</select>
+        <select id="period" aria-label="${t(twoWeeks?'Select a fortnight':'Select a month','选择日期')}">${items.map((s,i)=>`<option value="${i}" ${i===index?'selected':''}>${label(s)}</option>`).join('')}</select>
       </label>
-      <button class="icon-button" data-do="next" aria-label="${t('Next period','下一期')}" ${index===items.length-1?'disabled':''}>${icon('next')}</button>
+      <button class="icon-button" data-do="next" aria-label="${t(twoWeeks?'Next fortnight':'Next month','下一期')}" ${index===items.length-1?'disabled':''}>${icon('next')}</button>
     </div>
-    <div role="group" class="currency-switch money-switch" aria-label="${t('Currency','币种')}">
-      ${segment('AUD',t('AUD<span> A$</span>','澳元<span> AUD</span>'),currency==='AUD')}${segment('CNY',t('CNY<span> ¥</span>','人民币<span> CNY</span>'),currency==='CNY')}
+    <div role="group" class="currency-switch money-switch" aria-label="${t('Ledger currency','币种')}">
+      ${segment('AUD',t('AUD<span> A$</span>','澳元<span> AUD</span>'),currency==='AUD','AUD, Australian dollars')}${segment('CNY',t('CNY<span> ¥</span>','人民币<span> CNY</span>'),currency==='CNY','CNY, Chinese yuan')}
     </div>
-    <button class="fixed-switch" role="switch" data-do="toggleFixed" aria-checked="${hideFixed}"><span></span>${t('Hide fixed items','隐藏固定收支')}</button>
+    <button class="fixed-switch" role="switch" data-do="toggleFixed" aria-checked="${hideFixed}"${zh?'':' aria-description="'+fixedHelp+'" title="'+fixedHelp+'"'}><span></span>${t('Hide fixed items','隐藏固定收支')}</button>
   </div>`
 }
 function row(item) {
@@ -355,8 +358,8 @@ function row(item) {
   return `<div class="entry">
     <span class="tile">${picture(category)}</span>
     <span class="desc"><strong>${esc(title)}${fixed?'<span class="fixed-tag">'+t('Fixed','固定')+'</span>':''}</strong><small>${esc(category)}</small></span>
-    <time class="date" datetime="${date}">${dayLabel(date)}</time>
-    <span class="amount ${type}">${type==='income'?'+':'−'}${fmt(cents)}</span>
+    <time class="date" datetime="${date}"${englishLabel(dayLabel(date)+' '+date.slice(0,4))}>${dayLabel(date)}</time>
+    <span class="amount ${type}">${zh?'':'<span class="sr-only">'+(type==='income'?'Income ':'Expense ')+'</span>'}${type==='income'?'+':'−'}${fmt(cents)}</span>
   </div>`
 }
 function chart(rows,recent=''){
@@ -367,13 +370,13 @@ function chart(rows,recent=''){
 function home(rows) {
   const {out,inc,net}=tally(rows)
   const recent=`<section class="panel recent">
-    <div class="panel-title"><h2>${icon('list')}${t('Recent activity','最近收支')}</h2><a class="text-button" href="#records">${t('View all','查看全部')} ${icon('next')}</a></div>
+    <div class="panel-title"><h2>${icon('list')}${t('Latest transactions','最近收支')}</h2><a class="text-button" href="#records"${englishLabel('View all transactions')}>${t('View all','查看全部')} ${icon('next')}</a></div>
     ${rows.slice(0,5).map(row).join('')}</section>`
   return `<section class="banner">
     <div class="totals"><div class="main-stat"><span class="expense-label">${view.twoWeeks?t('Fortnightly spending','本期支出'):t('Monthly spending','本月支出')}</span>
       <div class="big-money"><span>${sign(view.currency)}</span>${number(out)}</div></div>
       <div class="substats"><div><span>${icon('down')}${t('Income','收入')}</span><strong>${fmt(inc)}</strong></div>
-      <div><span>${icon('wallet')}${t('Net','结余')}</span><strong>${fmt(net)}</strong></div></div>
+      <div><span>${icon('wallet')}${t('Net cash flow','结余')}</span><strong>${fmt(net)}</strong></div></div>
     </div><img class="art" src="illustration.svg" alt="">
   </section>` + chart(rows,recent)
 }
@@ -382,7 +385,7 @@ function summary(rows) {
   return `<section class="fortnight-summary">
     <div class="cycle-inc"><span>${icon('down')}${t('Income','收入')}</span><strong>${fmt(inc)}</strong></div>
     <div class="cycle-out"><span>${icon('up')}${t('Expenses','支出')}</span><strong>${fmt(out)}</strong></div>
-    <div class="cycle-net"><span>${icon('wallet')}${t('Net','结余')}</span><strong>${fmt(net)}</strong></div>
+    <div class="cycle-net"><span>${icon('wallet')}${t('Net cash flow','结余')}</span><strong>${fmt(net)}</strong></div>
   </section>`
 }
 function records(rows){
@@ -396,7 +399,7 @@ function records(rows){
     <div class="record-options">
       <select id="type" aria-label="${t('Transaction type','收支类型')}"><option value="">${t('All types','全部收支')}</option>${option('expense',t('Expenses','支出'),view.type)}${option('income',t('Income','收入'),view.type)}</select>
       <select id="category" aria-label="${t('Category','分类')}"><option value="">${t('All categories','全部分类')}</option>${categories.map(name=>option(name,name,view.category)).join('')}</select>
-      ${view.type||view.category?`<button class="text-button" data-do="clear">${t('Clear filters','清除筛选')}</button>`:''}
+      ${view.type||view.category?`<button class="text-button" data-do="clear"${englishLabel('Clear filters for type and category')}>${t('Clear filters','清除筛选')}</button>`:''}
     </div>
     <div id="results">${filtered.map(row).join('')}</div></section>`
 }
@@ -405,10 +408,10 @@ function stats(rows) {
   const trend=periods().slice(offset,offset+6).map(s=>({s,...tally(daily(entries(s)))}))
   const peak=Math.max(1,...trend.flatMap(item=>[item.out,item.inc]))
   return summary(rows)+`<section class="panel trends ${view.twoWeeks?'cycle-trends':''}">
-    <div class="panel-title"><h2>${icon('bars')}${t('Everyday cash flow','日常收支')}</h2><span class="legend"><i></i>${t('Expenses','支出')}<i></i>${t('Income','收入')}</span></div>
+    <div class="panel-title"><h2>${icon('bars')}${t('Variable income and expenses','日常收支')}</h2><span class="legend"><i></i>${t('Expenses','支出')}<i></i>${t('Income','收入')}</span></div>
     <div class="six">${trend.map(({s,out,inc},i)=>`<button data-do="trend" data-val="${offset+i}"
       class="one-month ${offset+i===view.index?'selected':''}" aria-pressed="${offset+i===view.index}"
-      aria-label="${label(s)}${t(', expenses ','，支出')}${fmt(out)}${t(', income ','，收入')}${fmt(inc)}">
+      aria-label="${label(s)}${t(', variable expenses ','，支出')}${fmt(out)}${t(', variable income ','，收入')}${fmt(inc)}">
       <span class="vbars"><i style="height:${100*out/peak}%"></i><i style="height:${100*inc/peak}%"></i></span>
       <span>${view.twoWeeks?shortSpan(s):zh?Number(s.slice(-2))+'月':shortMonth(s)}</span><b>${fmt(out)}</b><b class="income">${fmt(inc)}</b>
     </button>`).join('')}</div></section>`+chart(rows)

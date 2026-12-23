@@ -9,8 +9,7 @@
     />
     <meta
       name="description"
-      content="Explore Britney’s Academic Factory, a read-only research notebook with two published papers, fictional projects and sample notes."
-      data-zh-content="Britney的学术垃圾制造工厂只读预览。用两篇公开论文和虚构的研究记录，看看论文、灵感和项目如何关联。"
+      content="Explore how two published papers connect to research questions, notes and projects in this read-only demo of Britney’s Academic Factory." data-zh-content="Britney的学术垃圾制造工厂只读预览。用两篇公开论文和虚构的研究记录，看看论文、灵感和项目如何关联。"
     />
     <title>Read-only demo · Britney’s Academic Factory</title>
     <link
@@ -19,76 +18,50 @@
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='17' fill='%23F2D46E'/%3E%3Ctext x='17' y='47' fill='%23CC4A32' font-family='Georgia,serif' font-size='47' font-weight='bold'%3EB%3C/text%3E%3C/svg%3E"
     />
     <link rel="stylesheet" href="./styles.css?v=20261224-en1" />
-    <script src="./language.js?v=20261224-en1" defer></script>
-    <script src="./data.js?v=20261224-en2" defer></script>
-    <script src="./charts.js?v=20261224-en1" defer></script>
-    <script src="./app.js?v=20261224-en1" defer></script>
+    <script src="./language.js?v=20261224-en3" defer></script>
+    <script src="./data.js?v=20261224-en3" defer></script>
+    <script src="./charts.js?v=20261224-en3" defer></script>
+    <script src="./app.js?v=20261224-en3" defer></script>
   </head>
   <body>
     <aside class="sidebar">
-      <a
-        class="brand"
-        href="#overview"
-        aria-label="Britney’s Academic Factory home"
-        data-zh-aria-label="Britney的学术垃圾制造工厂首页"
+      <a class="brand" href="#overview" aria-label="Britney’s Academic Factory home" data-zh-aria-label="Britney的学术垃圾制造工厂首页"
         ><span class="brand-top"
           ><span class="brand-mark" aria-hidden="true">B<span>✦</span></span
           ><span data-zh="Britney的">Britney’s</span></span
-        ><span class="brand-name" data-zh="学术垃圾制造工厂">Academic Factory</span
-        ><small data-zh="THE ACADEMIC FACTORY">RESEARCH NOTEBOOK</small></a
+        ><span class="brand-name" data-zh="学术垃圾制造工厂">Academic Factory</span><small data-zh="THE ACADEMIC FACTORY">RESEARCH NOTEBOOK</small></a
       >
       <div class="nav-caption" data-zh="工厂工作区">Workspace</div>
       <nav aria-label="Main navigation" data-zh-aria-label="主导航">
-        <a href="#overview" data-nav="overview"
-          ><span data-icon="grid"></span><span data-zh="研究总览">Overview</span></a
-        >
+        <a href="#overview" data-nav="overview"><span data-icon="grid"></span><span data-zh="研究总览">Overview</span></a>
         <a href="#papers" data-nav="papers"
           ><span data-icon="book"></span><span data-zh="论文库">Papers</span>
-          <span
-            class="nav-count"
-            id="count-papers"
-            title="Papers read / total papers"
-            data-zh-title="已读数量/总数"
-            >0/0</span
-          ></a
+          <span class="nav-count" id="count-papers" title="Papers read out of all saved papers" data-zh-title="已读数量/总数">0/0</span></a
         >
         <a href="#ideas" data-nav="ideas"
-          ><span data-icon="bulb"></span><span data-zh="Idea 收集箱">Idea inbox</span>
-          <span class="nav-count" id="count-ideas">0</span></a
+          ><span data-icon="bulb"></span><span data-zh="Idea 收集箱">Idea inbox</span> <span class="nav-count" id="count-ideas">0</span></a
         >
         <a href="#knowledge" data-nav="knowledge"
-          ><span data-icon="book"></span><span data-zh="知识库">Notes</span>
-          <span class="nav-count" id="count-knowledge">0</span></a
+          ><span data-icon="book"></span><span data-zh="知识库">Notes</span> <span class="nav-count" id="count-knowledge">0</span></a
         >
         <a href="#projects" data-nav="projects"
           ><span data-icon="folder"></span><span data-zh="研究项目">Projects</span>
-          <span class="nav-count" id="count-projects" title="Total projects" data-zh-title="项目总数"
-            >0</span
-          ></a
+          <span class="nav-count" id="count-projects" title="Total projects" data-zh-title="项目总数">0</span></a
         >
-        <a href="#logs" data-nav="logs"
-          ><span data-icon="calendar"></span><span data-zh="每日记录">Daily log</span></a
-        >
-        <a href="#charts" data-nav="charts"
-          ><span data-icon="chart"></span><span data-zh="进度图表">Progress</span></a
-        >
+        <a href="#logs" data-nav="logs"><span data-icon="calendar"></span><span data-zh="每日记录">Daily log</span></a>
+        <a href="#charts" data-nav="charts"><span data-icon="chart"></span><span data-zh="进度图表">Progress</span></a>
       </nav>
     </aside>
     <div class="workspace">
       <header class="topbar">
         <div class="breadcrumb">
-          <a href="../#project">← Project</a> <span>/</span> <strong id="breadcrumb-title">Overview</strong>
+          <a href="../#project" data-zh="← Project">← Projects</a> <span>/</span> <strong id="breadcrumb-title">Overview</strong>
         </div>
         <div class="topbar-right">
           <span class="preview-label" data-zh="只读预览 · 示例数据">Read-only demo · Sample data</span>
           <a class="language-switch" lang="zh-CN" hreflang="zh-CN" href="?lang=zh">中文</a>
           <details class="theme-picker" id="theme-picker">
-            <summary
-              aria-label="Change colour scheme"
-              data-zh-aria-label="切换配色"
-              title="Change colour scheme"
-              data-zh-title="切换配色"
-            >
+            <summary aria-label="Change colour scheme" data-zh-aria-label="切换配色" title="Change colour scheme" data-zh-title="切换配色">
               <span class="theme-swatch current-swatch" aria-hidden="true"></span
               ><span class="theme-current" id="theme-current">Lemon &amp; lake blue</span
               ><span class="theme-chevron" aria-hidden="true">⌄</span>
@@ -101,12 +74,10 @@
                 ><span class="theme-check" aria-hidden="true">✓</span></button
               ><button type="button" data-theme-choice="lilac-yellow" aria-pressed="false">
                 <span class="theme-swatch swatch-lilac-yellow" aria-hidden="true"></span
-                ><span data-zh="B · 浅紫＋亮黄">B · Lilac and yellow</span
-                ><span class="theme-check" aria-hidden="true">✓</span></button
+                ><span data-zh="B · 浅紫＋亮黄">B · Lilac and yellow</span><span class="theme-check" aria-hidden="true">✓</span></button
               ><button type="button" data-theme-choice="sky-peach" aria-pressed="false">
                 <span class="theme-swatch swatch-sky-peach" aria-hidden="true"></span
-                ><span data-zh="C · 天蓝＋桃粉">C · Sky and peach</span
-                ><span class="theme-check" aria-hidden="true">✓</span></button
+                ><span data-zh="C · 天蓝＋桃粉">C · Sky blue and peach</span><span class="theme-check" aria-hidden="true">✓</span></button
               ><button type="button" data-theme-choice="lemon-lake" aria-pressed="true">
                 <span class="theme-swatch swatch-lemon-lake" aria-hidden="true"></span
                 ><span data-zh="D · 柠檬黄＋湖水蓝">D · Lemon and lake blue</span
@@ -117,47 +88,32 @@
                 ><span class="theme-check" aria-hidden="true">✓</span></button
               ><button type="button" data-theme-choice="apricot-indigo" aria-pressed="false">
                 <span class="theme-swatch swatch-apricot-indigo" aria-hidden="true"></span
-                ><span data-zh="F · 杏子橙＋靛蓝">F · Apricot and indigo</span
-                ><span class="theme-check" aria-hidden="true">✓</span></button
+                ><span data-zh="F · 杏子橙＋靛蓝">F · Apricot and indigo</span><span class="theme-check" aria-hidden="true">✓</span></button
               ><button type="button" data-theme-choice="lavender-mint" aria-pressed="false">
                 <span class="theme-swatch swatch-lavender-mint" aria-hidden="true"></span
                 ><span data-zh="G · 薰衣草＋薄荷绿">G · Lavender and mint</span
                 ><span class="theme-check" aria-hidden="true">✓</span></button
               ><button type="button" data-theme-choice="sea-orange" aria-pressed="false">
                 <span class="theme-swatch swatch-sea-orange" aria-hidden="true"></span
-                ><span data-zh="H · 海盐蓝＋橘子橙">H · Sea blue and orange</span
-                ><span class="theme-check" aria-hidden="true">✓</span>
+                ><span data-zh="H · 海盐蓝＋橘子橙">H · Sea blue and orange</span><span class="theme-check" aria-hidden="true">✓</span>
               </button>
             </div>
           </details>
         </div>
       </header>
       <main id="main" tabindex="-1">
-        <div class="loading">
-          <span data-zh="正在打开示例…">Loading demo…</span
-          ><noscript>Enable JavaScript to view the demo.</noscript>
-        </div>
+        <div class="loading"><span data-zh="正在打开示例…">Loading demo…</span><noscript>Enable JavaScript to view the demo.</noscript></div>
       </main>
       <footer class="app-footer">
-        <span data-zh="论文来自公开出版物，阅读状态、笔记和项目均为虚构示例。"
-          >The papers are published works. The reading history, notes and projects are fictional.</span
-        ><span
-          ><span data-zh="说不定有用呢">Might come in handy</span>
-          <span role="img" aria-label="Wink" data-zh-aria-label="眨眼的颜文字">(｡•̀ᴗ-)✧</span></span
-        >
+        <span data-zh="论文来自公开出版物，阅读状态、笔记和项目均为虚构示例。">Both papers are real. The reading history, notes and projects are fictional.</span
+        ><span><span data-zh="说不定有用呢">Might come in handy</span> <span role="img" aria-label="Wink" data-zh-aria-label="眨眼的颜文字">(｡•̀ᴗ-)✧</span></span>
       </footer>
     </div>
     <dialog id="details" aria-labelledby="detail-heading">
       <div class="dialog-head">
         <h2 id="detail-heading"></h2>
         <a class="language-switch" lang="zh-CN" hreflang="zh-CN" href="?lang=zh">中文</a>
-        <button
-          id="dismiss"
-          class="icon-button"
-          aria-label="Close details"
-          data-zh-aria-label="关闭详情"
-          autofocus
-        >
+        <button id="dismiss" class="icon-button" aria-label="Close details" data-zh-aria-label="关闭详情" autofocus>
           <span data-icon="close"></span>
         </button>
       </div>
