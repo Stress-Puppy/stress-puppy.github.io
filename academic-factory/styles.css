@@ -2368,3 +2368,107 @@ button.project-link:hover {
 button[hidden] {
   display: none;
 }
+
+/* The language link stays accessible when the details dialog is open. */
+.language-switch {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 550;
+  white-space: nowrap;
+  color: var(--accent-dark);
+  background: white;
+}
+.language-switch:hover {
+  border-color: var(--accent);
+  background: var(--soft);
+}
+.dialog-head .language-switch {
+  margin-left: auto;
+}
+.dialog-head h2 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.topbar,
+.topbar-right,
+.card-foot,
+.chart-panel .panel-head {
+  flex-wrap: wrap;
+}
+.topbar-right {
+  margin-left: auto;
+  justify-content: flex-end;
+}
+.topbar-right .theme-current,
+.panel-head .text-button,
+.log-card-head .text-button,
+.progress-project-title .tag,
+.mini-project-head .tag {
+  white-space: nowrap;
+}
+:root[lang='en'] .brand-name {
+  letter-spacing: -0.5px;
+  white-space: normal;
+}
+:root[lang='en'] .app-footer {
+  flex-wrap: wrap;
+  row-gap: 8px;
+  line-height: 1.6;
+}
+:root[lang='en'] .app-footer > span:last-child {
+  white-space: nowrap;
+}
+@media (min-width: 651px) and (max-width: 890px) {
+  .theme-current {
+    display: none;
+  }
+  .topbar-right {
+    gap: 8px;
+  }
+}
+@media (max-width: 650px) {
+  .language-switch {
+    padding-inline: 9px;
+    font-size: 12px;
+  }
+  .dialog-head {
+    gap: 8px;
+  }
+  .dialog-head h2 {
+    font-size: 16px;
+  }
+  :root[lang='en'] .toolbar select[data-filter='project'],
+  :root[lang='en'] #chart-project {
+    flex-basis: 100%;
+  }
+  :root[lang='en'] .chart-panel .segmented {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+  }
+  :root[lang='en'] .chart-panel .segmented button {
+    white-space: normal;
+    padding-inline: 4px;
+    line-height: 1.35;
+  }
+  :root[lang='en'] .stat-icon {
+    display: none;
+  }
+}
+@media (max-width: 370px) {
+  .preview-label {
+    font-size: 10px;
+    white-space: normal;
+  }
+  .topbar-right {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+}
